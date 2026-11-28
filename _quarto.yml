@@ -19,7 +19,9 @@ website:
             href: mp01.qmd
           - text: "Mini-Project #02: Green Transit"
             href: mp02.qmd
-    
+          - text: "Mini-Project #03: New Colossus"
+            href: mp03.qmd
+
 format:
   html:
     theme: sandstone

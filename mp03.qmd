@@ -245,10 +245,10 @@ TARGET_VAR <- "B04006_044"         # Verified 2024 ACS-5: Estimate!!Total:!!Gree
 TARGET_LABEL <- "Greek-American"
 
 # Exact NYC DCP 2020 NTA shapefile URL (Release 26D)
-NTA_ZIP_URL <- "[https://s-media.nyc.gov/agencies/dcp/assets/files/zip/data-tools/bytes/neighborhood-tabulation-areas/nynta2020_26d.zip](https://s-media.nyc.gov/agencies/dcp/assets/files/zip/data-tools/bytes/neighborhood-tabulation-areas/nynta2020_26d.zip)"
+NTA_ZIP_URL <- "https://data.cityofnewyork.us/api/geospatial/9nt8-h7nd?method=export&format=Shapefile"
 
 # NYC OpenData PLUTO SODA2 CSV endpoint (Dataset ID: 64uk-42ks)
-PLUTO_API_URL <- "[https://data.cityofnewyork.us/resource/64uk-42ks.csv](https://data.cityofnewyork.us/resource/64uk-42ks.csv)"
+PLUTO_API_URL <- "https://data.cityofnewyork.us/resource/64uk-42ks.csv"
 
 # Shared ACS variable vector (includes Extra Credit #2 socioeconomic variables)
 ACS_VARS <- c(
@@ -545,10 +545,19 @@ load_nyc_nta <- function(url = NTA_ZIP_URL, dir = DATA_DIR) {
   stopifnot(length(shp_files) > 0)
 
   nta_sf <- st_read(shp_files[1], quiet = TRUE) |>
+    rename_with(~ case_when(
+      tolower(.x) == "nta2020"    ~ "NTA2020",
+      tolower(.x) == "ntaname"    ~ "NTAName",
+      tolower(.x) == "ntatype"    ~ "NTAType",
+      tolower(.x) == "boroname"   ~ "BoroName",
+      tolower(.x) == "borocode"   ~ "BoroCode",
+      tolower(.x) == "shape_area" ~ "Shape_Area",
+      TRUE                        ~ .x
+    )) |>
     select(any_of(c(
       "NTA2020", "NTAName", "NTAType", "BoroName", "BoroCode", "Shape_Area"
     ))) |>
-    mutate(NTAType = as.character(NTAType))
+    mutate(NTAType = str_remove(as.character(NTAType), "\\.0+$"))
 
   stopifnot(inherits(nta_sf, "sf"), nrow(nta_sf) > 200)
   nta_sf
@@ -1590,7 +1599,6 @@ The merging of the maps and neighborhood structures tells the story of the Ameri
 
 **Euro 2004 in "Little Athens":** Astoria's streets erupt in blue and white after Greece's historic UEFA Euro 2004 championship. *(Video: [Anthony Zachariadis via YouTube](https://www.youtube.com/watch?v=UGVyLnYwyME))*
 
-* **Euro 2004 Astoria Celebration Video:** Anthony Zachariadis, ["Greek Euro 2004 Astoria Celebration"](https://www.youtube.com/watch?v=UGVyLnYwyME) (YouTube, February 20, 2007)
 :::
 
 

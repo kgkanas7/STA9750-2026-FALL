@@ -1,5 +1,1811 @@
 ---
-title: "Mini-Project Placeholder"
+title: "From the Birthplace of Democracy to Astoria: Mapping Greek-American Enclaves and Urban Density"
+subtitle: "STA 9750 Mini-Project #03 | Welcomed by the New Colossus: An Atlas of American Communities"
+author: "Konstantinos Gkanas"
+date: last-modified
+title-block-banner: "#0D5EAF"
+title-block-banner-color: "#FFFFFF"
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 3
+    toc-location: left
+    smooth-scroll: true
+    number-sections: false
+    code-fold: true
+    code-summary: "Show R Code"
+    code-tools: true
+    embed-resources: false
+    df-print: paged
+execute:
+  warning: false
+  message: false
+  echo: true
 ---
 
-This is a placeholder for STA9750 Mini-Project 3. Check back soon for more!
+```{=html}
+<style>
+  @import url('[https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap](https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap)');
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.7;
+    color: #1e293b;
+    background-color: #fcfdff;
+  }
+
+  .quarto-title-banner {
+    background: linear-gradient(125deg, #083d77 0%, #0d5eaf 55%, #1d84b5 100%) !important;
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 5px solid #d97706;
+  }
+
+  .quarto-title-banner .title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    color: #083d77;
+  }
+
+  h2 {
+    border-bottom: 3px solid #dbeafe;
+    padding-bottom: 0.4rem;
+    margin-top: 2.5rem;
+  }
+
+  h3 {
+    color: #0d5eaf;
+    margin-top: 1.8rem;
+  }
+
+  /* Pill Badges under Intro */
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0.75rem 0 1.4rem 0;
+  }
+
+  .pill-badge {
+    display: inline-block;
+    background: #eff6ff;
+    color: #0d5eaf;
+    border: 1px solid #bfdbfe;
+    border-radius: 999px;
+    padding: 0.25rem 0.85rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .pill-gold {
+    background: #fffbeb;
+    color: #b45309;
+    border-color: #fde68a;
+  }
+
+  /* Magazine Feature Banner for Task 7 */
+  .atlas-banner {
+    background: linear-gradient(135deg, #083d77 0%, #0d5eaf 65%, #d97706 160%);
+    color: #ffffff;
+    padding: 2rem 2.2rem;
+    border-radius: 14px;
+    margin: 1.5rem 0 1.75rem 0;
+    box-shadow: 0 10px 25px rgba(8, 61, 119, 0.18);
+  }
+
+  .atlas-banner h2, .atlas-banner p {
+    color: #ffffff;
+    border-bottom: none;
+    margin-top: 0;
+  }
+
+  /* KPI Summary Cards */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 1rem;
+    margin: 1.35rem 0 1.85rem 0;
+  }
+
+  .kpi-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-top: 4px solid #0d5eaf;
+    border-radius: 12px;
+    padding: 1rem 1.2rem;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    transition: transform 0.15s ease;
+  }
+
+  .kpi-card:nth-child(even) {
+    border-top-color: #d97706;
+  }
+
+  .kpi-card:hover {
+    transform: translateY(-2px);
+  }
+
+  .kpi-card p {
+    margin: 0;
+  }
+
+  .kpi-label {
+    display: block;
+    font-size: 0.74rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #64748b;
+  }
+
+  .kpi-value {
+    display: block;
+    font-size: 1.32rem;
+    font-weight: 700;
+    color: #083d77;
+    margin-top: 0.25rem;
+  }
+
+  /* Editorial Insight & Data Detective Callouts */
+  .insight-box {
+    background: linear-gradient(90deg, #eff6ff 0%, #ffffff 100%);
+    border-left: 5px solid #0d5eaf;
+    border-radius: 0 10px 10px 0;
+    padding: 1rem 1.25rem;
+    margin: 1.15rem 0 1.65rem 0;
+    box-shadow: 0 2px 8px rgba(13, 94, 175, 0.06);
+  }
+
+  .detective-box {
+    background: linear-gradient(90deg, #fffbeb 0%, #ffffff 100%);
+    border-left: 5px solid #d97706;
+    border-radius: 0 10px 10px 0;
+    padding: 1rem 1.25rem;
+    margin: 1.15rem 0 1.65rem 0;
+    box-shadow: 0 2px 8px rgba(217, 119, 6, 0.08);
+  }
+
+  /* Rounded Magazine Photo Frames */
+  .photo-frame img {
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+    width: 100%;
+    object-fit: cover;
+  }
+
+  .photo-frame figcaption {
+    font-size: 0.85rem;
+    color: #475569;
+    font-style: italic;
+    margin-top: 0.45rem;
+    text-align: center;
+  }
+
+  /* Clean Tabset Polish */
+  .panel-tabset .nav-link.active {
+    color: #0d5eaf !important;
+    font-weight: 700;
+    border-bottom: 3px solid #0d5eaf !important;
+  }
+</style>
+```
+
+::: {.badge-row}
+[2024 ACS 5-Year Estimates]{.pill-badge}
+[NYC PLUTO Tax Lots (858K+)]{.pill-badge}
+[2020 NYC NTAs]{.pill-badge}
+[Interactive Linked Maps]{.pill-badge .pill-gold}
+[Greek-American Enclave Atlas]{.pill-badge .pill-gold}
+:::
+
+## Introduction
+
+Greek Americans. A group of European immigrants that has left its mark in American culture for over two centuries. Just like the Italians, the Irish, and the Germans, the Greeks were able to become a part of the New York city melting pot and have established their own neighborhoods. Astoria, where I live, is New York City's most iconic Greek enclave. With the help of data sets provided by PLUTO and ACS we will explore how urban density in cities like New York, Boston, Chicago, and Tarpon Springs influence American culture and shape our neighborhoods. Welcome!
+
+
+
+
+![The Greek community of Astoria. *(Photo: Kevin Karakalpakidis via [Food Atlas of New York, Macaulay OpenLab / CUNY](https://openlab.macaulay.cuny.edu/nyfoodatlas/locations/astoria-queens/))*](greeks_in_astoria.png)
+
+
+
+```{r}
+#| label: setup-config
+
+library(tidyverse)
+library(tidycensus)
+library(sf)
+library(tigris)
+library(httr2)
+library(gt)
+library(scales)
+library(ggiraph)
+library(patchwork)
+library(viridis)
+
+options(tigris_use_cache = TRUE)
+sf_use_s2(FALSE)
+
+# ---- Project Configuration ----
+DATA_DIR <- file.path("data", "mp03")
+if (!dir.exists(DATA_DIR)) {
+  dir.create(DATA_DIR, recursive = TRUE)
+}
+
+# Latest ACS-5 release & Greek-American Ancestry Code (Table B04006)
+ACS_YEAR <- 2024
+GROUP_SLUG <- "greek"
+TARGET_VAR <- "B04006_044"         # Verified 2024 ACS-5: Estimate!!Total:!!Greek
+TARGET_LABEL <- "Greek-American"
+
+# Exact NYC DCP 2020 NTA shapefile URL (Release 26D)
+NTA_ZIP_URL <- "[https://s-media.nyc.gov/agencies/dcp/assets/files/zip/data-tools/bytes/neighborhood-tabulation-areas/nynta2020_26d.zip](https://s-media.nyc.gov/agencies/dcp/assets/files/zip/data-tools/bytes/neighborhood-tabulation-areas/nynta2020_26d.zip)"
+
+# NYC OpenData PLUTO SODA2 CSV endpoint (Dataset ID: 64uk-42ks)
+PLUTO_API_URL <- "[https://data.cityofnewyork.us/resource/64uk-42ks.csv](https://data.cityofnewyork.us/resource/64uk-42ks.csv)"
+
+# Shared ACS variable vector (includes Extra Credit #2 socioeconomic variables)
+ACS_VARS <- c(
+  tot_pop = "B01003_001",
+  grp_pop = TARGET_VAR,
+  med_inc = "B19013_001",
+  med_rent = "B25064_001",
+  for_born = "B05002_013"
+)
+
+# Brand Palette (Aegean Blue + Terracotta Gold)
+AEGEAN_DARK <- "#083D77"
+AEGEAN_BLUE <- "#0D5EAF"
+AEGEAN_LIGHT <- "#93C5FD"
+GOLD_ACCENT <- "#D97706"
+
+# Editorial ggplot2 theme
+theme_atlas <- function(base_size = 11) {
+  theme_minimal(base_size = base_size) +
+    theme(
+      plot.title = element_text(
+        face = "bold", size = base_size + 2, color = AEGEAN_DARK
+      ),
+      plot.subtitle = element_text(
+        size = base_size - 0.5, color = "#475569", margin = margin(b = 8)
+      ),
+      plot.caption = element_text(
+        size = base_size - 2.5, color = "#64748b", hjust = 0
+      ),
+      panel.grid.minor = element_blank(),
+      strip.text = element_text(face = "bold", color = AEGEAN_DARK),
+      legend.position = "bottom"
+    )
+}
+```
+
+---
+
+## Data Acquisition and Preparation
+
+<!-- [WRITE IN YOUR OWN WORDS — 1 short paragraph]
+Explain Task 0 (storing your private Census API key in .Renviron, omitted from
+published code) and how combining four cached datasets—ACS CBSA, ACS NYC Tracts,
+NYC DCP 2020 NTAs, and NYC PLUTO tax lots—lets us study both demographic
+geography and NYC's physical skyline responsibly without overloading public APIs.
+-->
+
+### Task 1: National CBSA & U.S. Population Breakdown (Cached)
+
+```{r}
+#| label: task1-cbsa-acquisition
+
+load_cbsa_acs <- function(year = ACS_YEAR,
+                          vars = ACS_VARS,
+                          slug = GROUP_SLUG,
+                          dir = DATA_DIR) {
+  csv_path <- file.path(dir, paste0("cbsa_acs_", slug, "_", year, ".csv"))
+  shp_dir <- file.path(dir, paste0("cbsa_geom_", year))
+  shp_path <- file.path(shp_dir, "cbsa_geom.shp")
+
+  # Cache tabular estimates (group-specific CSV) & shared CBSA geometries (SHP)
+  if (!file.exists(csv_path) || !file.exists(shp_path)) {
+    dir.create(shp_dir, recursive = TRUE, showWarnings = FALSE)
+
+    raw_sf <- get_acs(
+      geography = "cbsa",
+      variables = vars,
+      year = year,
+      survey = "acs5",
+      geometry = TRUE,
+      output = "wide"
+    ) |>
+      select(
+        GEOID, NAME,
+        tot_pop = tot_popE,
+        grp_pop = grp_popE,
+        med_inc = med_incE,
+        med_rent = med_rentE,
+        for_born = for_bornE,
+        geometry
+      ) |>
+      mutate(
+        grp_share = if_else(tot_pop > 0, grp_pop / tot_pop, NA_real_),
+        fb_share = if_else(tot_pop > 0, for_born / tot_pop, NA_real_),
+        is_metro = str_detect(NAME, "Metro Area$")
+      )
+
+    stopifnot(nrow(raw_sf) > 0, sum(!is.na(raw_sf$grp_pop)) > 0)
+
+    raw_sf |>
+      st_drop_geometry() |>
+      write_csv(csv_path)
+
+    if (!file.exists(shp_path)) {
+      raw_sf |>
+        select(GEOID, geometry) |>
+        write_sf(shp_path, delete_layer = TRUE)
+    }
+  }
+
+  tab <- read_csv(csv_path, show_col_types = FALSE) |>
+    mutate(GEOID = as.character(GEOID))
+  geom <- st_read(shp_path, quiet = TRUE) |>
+    mutate(GEOID = as.character(GEOID))
+
+  res <- left_join(geom, tab, by = "GEOID")
+  stopifnot(inherits(res, "sf"), sum(!is.na(res$grp_pop)) > 0)
+  res
+}
+
+load_us_totals <- function(year = ACS_YEAR,
+                           vars = ACS_VARS,
+                           slug = GROUP_SLUG,
+                           dir = DATA_DIR) {
+  csv_path <- file.path(dir, paste0("us_totals_", slug, "_", year, ".csv"))
+
+  if (!file.exists(csv_path)) {
+    us_df <- get_acs(
+      geography = "us",
+      variables = vars,
+      year = year,
+      survey = "acs5",
+      output = "wide"
+    ) |>
+      select(
+        GEOID, NAME,
+        tot_pop = tot_popE,
+        grp_pop = grp_popE,
+        med_inc = med_incE,
+        med_rent = med_rentE,
+        for_born = for_bornE
+      )
+    stopifnot(nrow(us_df) == 1, us_df$grp_pop[1] > 0)
+    write_csv(us_df, csv_path)
+  }
+
+  read_csv(csv_path, show_col_types = FALSE)
+}
+
+load_us_states_map <- function(dir = DATA_DIR) {
+  shp_dir <- file.path(dir, "us_states_20m")
+  shp_path <- file.path(shp_dir, "us_states.shp")
+
+  if (!file.exists(shp_path)) {
+    dir.create(shp_dir, recursive = TRUE, showWarnings = FALSE)
+    states_sf <- tigris::states(cb = TRUE, resolution = "20m", year = 2024) |>
+      filter(!STUSPS %in% c("PR", "VI", "GU", "MP", "AS")) |>
+      tigris::shift_geometry() |>
+      select(STATEFP, STUSPS, NAME, geometry)
+    write_sf(states_sf, shp_path, delete_layer = TRUE)
+  }
+
+  st_read(shp_path, quiet = TRUE)
+}
+
+cbsa_sf <- load_cbsa_acs()
+us_totals <- load_us_totals()
+us_states_sf <- load_us_states_map()
+```
+
+### Task 2: NYC Census Tract Population & Group Quarters Breakdown (Cached)
+
+```{r}
+#| label: task2-nyc-tracts
+
+load_nyc_tracts <- function(year = ACS_YEAR,
+                            vars = ACS_VARS,
+                            slug = GROUP_SLUG,
+                            dir = DATA_DIR) {
+  csv_path <- file.path(dir, paste0("nyc_tracts_", slug, "_", year, ".csv"))
+  shp_dir <- file.path(dir, paste0("nyc_tracts_geom_", year))
+  shp_path <- file.path(shp_dir, "nyc_tracts.shp")
+
+  nyc_counties <- c("New York", "Kings", "Queens", "Bronx", "Richmond")
+
+  if (!file.exists(csv_path) || !file.exists(shp_path)) {
+    dir.create(shp_dir, recursive = TRUE, showWarnings = FALSE)
+
+    tracts_sf <- get_acs(
+      geography = "tract",
+      state = "NY",
+      county = nyc_counties,
+      variables = vars,
+      year = year,
+      survey = "acs5",
+      geometry = TRUE,
+      output = "wide"
+    ) |>
+      select(
+        GEOID, NAME,
+        tot_pop = tot_popE,
+        grp_pop = grp_popE,
+        med_inc = med_incE,
+        med_rent = med_rentE,
+        for_born = for_bornE,
+        geometry
+      ) |>
+      mutate(
+        borough = case_when(
+          str_starts(GEOID, "36061") ~ "Manhattan",
+          str_starts(GEOID, "36005") ~ "Bronx",
+          str_starts(GEOID, "36047") ~ "Brooklyn",
+          str_starts(GEOID, "36081") ~ "Queens",
+          str_starts(GEOID, "36085") ~ "Staten Island",
+          TRUE ~ NA_character_
+        )
+      )
+
+    stopifnot(nrow(tracts_sf) > 2000, sum(!is.na(tracts_sf$grp_pop)) > 0)
+
+    tracts_sf |>
+      st_drop_geometry() |>
+      write_csv(csv_path)
+
+    if (!file.exists(shp_path)) {
+      tracts_sf |>
+        select(GEOID, geometry) |>
+        write_sf(shp_path, delete_layer = TRUE)
+    }
+  }
+
+  tab <- read_csv(csv_path, show_col_types = FALSE) |>
+    mutate(GEOID = as.character(GEOID))
+  geom <- st_read(shp_path, quiet = TRUE) |>
+    mutate(GEOID = as.character(GEOID))
+
+  left_join(geom, tab, by = "GEOID")
+}
+
+# Additional ACS Table B26001_001 (Group Quarters Population) for Q3 sensitivity
+load_nyc_group_quarters <- function(year = ACS_YEAR, dir = DATA_DIR) {
+  csv_path <- file.path(dir, paste0("nyc_group_quarters_", year, ".csv"))
+  nyc_counties <- c("New York", "Kings", "Queens", "Bronx", "Richmond")
+
+  if (!file.exists(csv_path)) {
+    gq_df <- get_acs(
+      geography = "tract",
+      state = "NY",
+      county = nyc_counties,
+      variables = c(gq_pop = "B26001_001"),
+      year = year,
+      survey = "acs5",
+      output = "wide"
+    ) |>
+      select(GEOID, gq_pop = gq_popE)
+    write_csv(gq_df, csv_path)
+  }
+
+  read_csv(csv_path, show_col_types = FALSE) |>
+    mutate(GEOID = as.character(GEOID))
+}
+
+nyc_tracts_sf <- load_nyc_tracts()
+nyc_gq_df <- load_nyc_group_quarters()
+```
+
+### Task 3: NYC Neighborhood Tabulation Areas (2020 NTAs)
+
+```{r}
+#| label: task3-nyc-nta
+
+load_nyc_nta <- function(url = NTA_ZIP_URL, dir = DATA_DIR) {
+  if (!dir.exists(dir)) {
+    dir.create(dir, recursive = TRUE)
+  }
+
+  zip_path <- file.path(dir, "nyc_nta_2020.zip")
+  unzip_dir <- file.path(dir, "nyc_nta_2020")
+
+  if (!file.exists(zip_path) || file.size(zip_path) == 0) {
+    req <- request(url) |>
+      req_user_agent("STA9750-Student-Project (educational use)") |>
+      req_retry(max_tries = 3)
+    req_perform(req, path = zip_path)
+  }
+
+  shp_files <- list.files(
+    unzip_dir,
+    pattern = "\\.shp$",
+    recursive = TRUE,
+    full.names = TRUE
+  )
+  if (length(shp_files) == 0) {
+    dir.create(unzip_dir, recursive = TRUE, showWarnings = FALSE)
+    unzip(zip_path, exdir = unzip_dir)
+    shp_files <- list.files(
+      unzip_dir,
+      pattern = "\\.shp$",
+      recursive = TRUE,
+      full.names = TRUE
+    )
+  }
+
+  stopifnot(length(shp_files) > 0)
+
+  nta_sf <- st_read(shp_files[1], quiet = TRUE) |>
+    select(any_of(c(
+      "NTA2020", "NTAName", "NTAType", "BoroName", "BoroCode", "Shape_Area"
+    ))) |>
+    mutate(NTAType = as.character(NTAType))
+
+  stopifnot(inherits(nta_sf, "sf"), nrow(nta_sf) > 200)
+  nta_sf
+}
+
+nyc_nta_sf <- load_nyc_nta()
+```
+
+### Task 4: Spatial Aggregation of Census Tracts to NTAs
+
+```{r}
+#| label: task4-aggregate-tracts-nta
+
+# Project both layers to EPSG:2263 (NY State Plane, US feet) for accurate overlap
+nyc_nta_2263 <- st_transform(nyc_nta_sf, crs = 2263)
+nyc_tracts_2263 <- st_transform(nyc_tracts_sf, crs = 2263)
+
+# Assign each tract to the NTA with which it shares the largest intersection
+tracts_with_nta <- st_join(
+  nyc_tracts_2263,
+  nyc_nta_2263 |> select(NTA2020, NTAName, NTAType, BoroName),
+  join = st_intersects,
+  largest = TRUE
+)
+
+# Defensive check: ensure largest = TRUE created no duplicate tracts
+stopifnot(nrow(tracts_with_nta) == nrow(nyc_tracts_2263))
+
+tract_nta_crosswalk <- tracts_with_nta |>
+  st_drop_geometry() |>
+  select(GEOID, NAME, borough, NTA2020, NTAName, NTAType, BoroName) |>
+  distinct(GEOID, .keep_all = TRUE)
+
+nta_summary <- tracts_with_nta |>
+  st_drop_geometry() |>
+  filter(!is.na(NTA2020)) |>
+  group_by(NTA2020, NTAName, NTAType, BoroName) |>
+  summarize(
+    n_tracts = n(),
+    # Compute population-weighted medians BEFORE overwriting tot_pop
+    w_med_inc = if_else(
+      sum(replace_na(tot_pop, 0)[!is.na(med_inc)]) > 0,
+      weighted.mean(med_inc, w = replace_na(tot_pop, 0), na.rm = TRUE),
+      NA_real_
+    ),
+    w_med_rent = if_else(
+      sum(replace_na(tot_pop, 0)[!is.na(med_rent)]) > 0,
+      weighted.mean(med_rent, w = replace_na(tot_pop, 0), na.rm = TRUE),
+      NA_real_
+    ),
+    tot_pop = sum(tot_pop, na.rm = TRUE),
+    grp_pop = sum(grp_pop, na.rm = TRUE),
+    for_born = sum(for_born, na.rm = TRUE),
+    .groups = "drop"
+  ) |>
+  mutate(
+    grp_share = if_else(tot_pop > 0, grp_pop / tot_pop, 0),
+    fb_share = if_else(tot_pop > 0, for_born / tot_pop, 0)
+  )
+
+nyc_nta_pop_sf <- nyc_nta_2263 |>
+  left_join(
+    nta_summary |> select(-NTAName, -NTAType, -BoroName),
+    by = "NTA2020"
+  ) |>
+  mutate(
+    area_sq_mi = as.numeric(st_area(geometry)) / (5280^2),
+    pop_per_sq_mi = if_else(area_sq_mi > 0, tot_pop / area_sq_mi, NA_real_)
+  )
+```
+
+### Task 5: Paginated Acquisition of NYC PLUTO via SODA2 API
+
+```{r}
+#| label: task5-pluto-download
+
+load_nyc_pluto <- function(api_url = PLUTO_API_URL,
+                           dir = DATA_DIR,
+                           page_limit = 50000L) {
+  csv_path <- file.path(dir, "nyc_pluto_clean.csv")
+
+  keep_cols <- c(
+    "borough", "bct2020", "address", "landuse",
+    "unitsres", "resarea", "officearea", "comarea",
+    "bldgarea", "numfloors", "latitude", "longitude"
+  )
+
+  if (!file.exists(csv_path) || file.size(csv_path) == 0) {
+    batches <- list()
+    offset <- 0L
+    page_idx <- 1L
+
+    repeat {
+      resp <- request(api_url) |>
+        req_url_query(
+          `$select` = paste(keep_cols, collapse = ","),
+          `$order` = ":id",
+          `$limit` = format(page_limit, scientific = FALSE),
+          `$offset` = format(offset, scientific = FALSE)
+        ) |>
+        req_user_agent("STA9750-Student-Project (educational use)") |>
+        req_retry(max_tries = 4, backoff = ~ 2) |>
+        req_timeout(120) |>
+        req_perform()
+
+      batch <- read_csv(
+        resp_body_raw(resp),
+        col_types = cols(
+          borough = col_character(),
+          bct2020 = col_character(),
+          address = col_character(),
+          landuse = col_character(),
+          .default = col_double()
+        ),
+        show_col_types = FALSE
+      )
+
+      batches[[page_idx]] <- batch
+      if (nrow(batch) < page_limit) {
+        break
+      }
+
+      offset <- offset + page_limit
+      page_idx <- page_idx + 1L
+    }
+
+    pluto_full <- bind_rows(batches)
+    stopifnot(nrow(pluto_full) > 800000)
+    write_csv(pluto_full, csv_path)
+  }
+
+  read_csv(
+    csv_path,
+    col_select = all_of(keep_cols),
+    col_types = cols(
+      borough = col_character(),
+      bct2020 = col_character(),
+      address = col_character(),
+      landuse = col_character(),
+      .default = col_double()
+    ),
+    show_col_types = FALSE
+  ) |>
+    mutate(
+      bct2020 = str_pad(str_trim(bct2020), width = 7, side = "left", pad = "0"),
+      boro_digit = str_sub(bct2020, 1, 1),
+      tract_code = str_sub(bct2020, 2, 7),
+      county_fips = case_when(
+        boro_digit == "1" ~ "36061",
+        boro_digit == "2" ~ "36005",
+        boro_digit == "3" ~ "36047",
+        boro_digit == "4" ~ "36081",
+        boro_digit == "5" ~ "36085",
+        TRUE ~ NA_character_
+      ),
+      GEOID = if_else(
+        !is.na(county_fips) & str_detect(bct2020, "^[1-5][0-9]{6}$"),
+        paste0(county_fips, tract_code),
+        NA_character_
+      )
+    )
+}
+
+pluto_df <- load_nyc_pluto()
+
+pluto_by_tract <- pluto_df |>
+  filter(!is.na(GEOID)) |>
+  group_by(GEOID) |>
+  summarize(
+    n_lots = n(),
+    unitsres = sum(replace_na(unitsres, 0)),
+    resarea = sum(replace_na(resarea, 0)),
+    officearea = sum(replace_na(officearea, 0)),
+    comarea = sum(replace_na(comarea, 0)),
+    bldgarea = sum(replace_na(bldgarea, 0)),
+    .groups = "drop"
+  )
+
+nyc_tract_master <- nyc_tracts_sf |>
+  st_drop_geometry() |>
+  left_join(
+    tract_nta_crosswalk |> select(GEOID, NTA2020, NTAName, NTAType),
+    by = "GEOID"
+  ) |>
+  left_join(nyc_gq_df, by = "GEOID") |>
+  left_join(pluto_by_tract, by = "GEOID") |>
+  mutate(
+    across(
+      c(unitsres, resarea, officearea, comarea, bldgarea, gq_pop),
+      ~ replace_na(.x, 0)
+    ),
+    hh_pop = pmax(tot_pop - gq_pop, 0),
+    pop_per_res_sqft = if_else(resarea > 0, tot_pop / resarea, NA_real_),
+    pop_per_unit = if_else(unitsres > 0, tot_pop / unitsres, NA_real_),
+    hh_per_res_sqft = if_else(resarea > 0, hh_pop / resarea, NA_real_),
+    hh_per_unit = if_else(unitsres > 0, hh_pop / unitsres, NA_real_),
+    com_share = if_else(
+      (comarea + resarea) > 0,
+      comarea / (comarea + resarea),
+      NA_real_
+    )
+  )
+```
+
+---
+
+## Task 6: Exploratory Data Analysis
+
+<!-- [WRITE IN YOUR OWN WORDS — 2 to 3 sentences]
+Introduce the 10 exploratory questions as a diagnostic deep dive into NYC's
+built environment, real-world data anomalies (group quarters and building-height
+typos), and the national geography of Greek-American communities.
+-->
+
+### Q1. NYC Census Tract with the Most Office Floor Area
+
+```{r}
+#| label: eda-q1-office-area
+
+q1_office_top <- nyc_tract_master |>
+  arrange(desc(officearea)) |>
+  slice_head(n = 5) |>
+  select(GEOID, borough, NTAName, officearea, comarea, tot_pop)
+
+q1_top1 <- q1_office_top |> slice(1)
+
+q1_office_top |>
+  gt() |>
+  tab_header(
+    title = md("**Top 5 NYC Census Tracts by Total Office Floor Area**"),
+    subtitle = "Aggregated from NYC PLUTO tax lots (bct2020 mapped to 2020 Census GEOID)"
+  ) |>
+  cols_label(
+    GEOID = "Census Tract GEOID",
+    borough = "Borough",
+    NTAName = "Neighborhood (NTA)",
+    officearea = "Office Area (sq ft)",
+    comarea = "Total Commercial (sq ft)",
+    tot_pop = "Residents (ACS-5)"
+  ) |>
+  fmt_number(columns = c(officearea, comarea, tot_pop), decimals = 0) |>
+  data_color(columns = officearea, palette = c("#eff6ff", AEGEAN_BLUE)) |>
+  tab_source_note("Source: NYC DCP PLUTO (SODA2 API) & 2024 ACS 5-Year Estimates.")
+```
+
+::: {.insight-box}
+The clear (and obvious) winner here is Manhattan. All top 5 census tracts by total office area are found in Financial District-Battery Park City (3x) and Midtown-Times Square (2x). Census Tract	`r q1_top1$GEOID` leads with `r comma(q1_top1$officearea)` sq ft office area. As we can see on the table, tract `r q1_top1$GEOID` actually leads tract 36061000900 in total commercial sq ft with 20,272,915 most likely influenced by hotels and retail. It is also important to note that Times Square is mostly a commuting zone which people solely visit for commercial purposes. The two tracts it has in the top 5 have a total of 206 residents combined. FiDi on the other hand has more residential buildings available and a combined total of 16,162 residents. It's safe to say that the Wall Street neighborhood is no longer just a financial district, but also a location where people have built residential buildings in recent years. 
+:::
+
+### Q2. NYC Neighborhood (NTA) with the Most Residential Units
+
+```{r}
+#| label: eda-q2-nta-units
+
+pluto_nta_summary <- nyc_tract_master |>
+  filter(!is.na(NTA2020)) |>
+  group_by(NTA2020, NTAName, borough) |>
+  summarize(
+    unitsres = sum(unitsres, na.rm = TRUE),
+    resarea = sum(resarea, na.rm = TRUE),
+    tot_pop = sum(tot_pop, na.rm = TRUE),
+    .groups = "drop"
+  ) |>
+  mutate(pop_per_unit = if_else(unitsres > 0, tot_pop / unitsres, NA_real_))
+
+q2_top5 <- pluto_nta_summary |>
+  arrange(desc(unitsres)) |>
+  slice_head(n = 5)
+
+q2_top1 <- q2_top5 |> slice(1)
+
+q2_top5 |>
+  gt() |>
+  tab_header(
+    title = md("**Top 5 NYC Neighborhoods (NTAs) by Residential Units**"),
+    subtitle = "Sum of PLUTO residential units (unitsres) mapped to 2020 NTAs"
+  ) |>
+  cols_label(
+    NTA2020 = "NTA Code",
+    NTAName = "Neighborhood",
+    borough = "Borough",
+    unitsres = "Residential Units",
+    resarea = "Residential Area (sq ft)",
+    tot_pop = "Population",
+    pop_per_unit = "Residents / Unit"
+  ) |>
+  fmt_number(columns = c(unitsres, resarea, tot_pop), decimals = 0) |>
+  fmt_number(columns = pop_per_unit, decimals = 2) |>
+  data_color(columns = unitsres, palette = c("#fffbeb", GOLD_ACCENT)) |>
+  tab_source_note("Source: NYC PLUTO & 2024 ACS-5.")
+```
+
+::: {.insight-box}
+
+Once again, Manhattan is the clear winner here. `r q2_top1$NTAName` has the most residential units with `r comma(q2_top1$unitsres)` and Upper West Side-Lincoln Square has the lowest of the 5 with 45,373. The Upper East Side and Upper West Side find their way twice respectively in the top 5, with the third featured neighborhood being Chelsea-Hudson Yards with 46,254 units. It's important to note that despite losing by 3,008 units to `r q2_top1$NTAName`, Upper West Side (Central) has the highest residential area with 64,978,986 sq ft, the highest population with 101,153 residents, and the most residents per unit with 1.77. `r q2_top1$NTAName` has the most residential units, but also the lowest average of residents per unit with 1.28. This shows that there's more studios or smaller apartments where single people live than the other 4 locations.
+
+:::
+
+### Q3. Highest Population Density: Per Residential Sq Ft vs. Per Residential Unit
+
+```{r}
+#| label: eda-q3-density-prep
+
+# 1. Raw unfiltered top 5 (surfaces Group Quarters institutional tracts)
+q3_raw_sqft <- nyc_tract_master |>
+  filter(tot_pop > 0, resarea > 0) |>
+  arrange(desc(pop_per_res_sqft)) |>
+  slice_head(n = 5)
+
+q3_raw_unit <- nyc_tract_master |>
+  filter(tot_pop > 0, unitsres > 0) |>
+  arrange(desc(pop_per_unit)) |>
+  slice_head(n = 5)
+
+# 2. Group-Quarters Adjusted (subtracting ACS B26001_001 group quarters)
+q3_gq_adj <- nyc_tract_master |>
+  filter(hh_pop > 0, resarea > 0, unitsres > 0) |>
+  arrange(desc(hh_per_res_sqft)) |>
+  slice_head(n = 5)
+
+# 3. Residential Neighborhood Filter (>= 500 household residents, >= 100 units)
+q3_res_sqft <- nyc_tract_master |>
+  filter(hh_pop >= 500, unitsres >= 100, resarea >= 50000) |>
+  arrange(desc(hh_per_res_sqft)) |>
+  slice_head(n = 5)
+
+q3_res_unit <- nyc_tract_master |>
+  filter(hh_pop >= 500, unitsres >= 100, resarea >= 50000) |>
+  arrange(desc(hh_per_unit)) |>
+  slice_head(n = 5)
+```
+
+::: {.panel-tabset}
+
+#### Raw Unfiltered (Reveals Group Quarters)
+
+```{r}
+#| label: eda-q3-tab-raw
+
+bind_rows(
+  q3_raw_sqft |> mutate(metric = "Top 5: Raw Pop / Res Sq Ft"),
+  q3_raw_unit |> mutate(metric = "Top 5: Raw Pop / Res Unit")
+) |>
+  select(
+    metric, GEOID, borough, NTAName, tot_pop, gq_pop,
+    unitsres, resarea, pop_per_res_sqft, pop_per_unit
+  ) |>
+  gt(groupname_col = "metric") |>
+  tab_header(
+    title = md("**Unfiltered Density Leaders: Dominated by Group Quarters**"),
+    subtitle = "Comparing ACS Total Population & Group Quarters (B26001_001) against PLUTO housing"
+  ) |>
+  cols_label(
+    GEOID = "Tract GEOID", borough = "Borough", NTAName = "Neighborhood",
+    tot_pop = "Total Pop", gq_pop = "Group Quarters",
+    unitsres = "Units", resarea = "Res Sq Ft",
+    pop_per_res_sqft = "Pop / Sq Ft", pop_per_unit = "Pop / Unit"
+  ) |>
+  fmt_number(columns = c(tot_pop, gq_pop, unitsres, resarea), decimals = 0) |>
+  fmt_number(columns = pop_per_res_sqft, decimals = 4) |>
+  fmt_number(columns = pop_per_unit, decimals = 2) |>
+  tab_source_note("Source: 2024 ACS-5 (B01003, B26001) & NYC PLUTO.")
+```
+
+#### Group-Quarters Adjusted
+
+```{r}
+#| label: eda-q3-tab-gq
+
+q3_gq_adj |>
+  select(
+    GEOID, borough, NTAName, tot_pop, gq_pop, hh_pop,
+    unitsres, resarea, hh_per_res_sqft, hh_per_unit
+  ) |>
+  gt() |>
+  tab_header(
+    title = md("**Density After Subtracting Group Quarters (B26001_001)**"),
+    subtitle = "Household Population = Total Population - Group Quarters Population"
+  ) |>
+  cols_label(
+    GEOID = "Tract GEOID", borough = "Borough", NTAName = "Neighborhood",
+    tot_pop = "Total Pop", gq_pop = "Group Qtrs", hh_pop = "Household Pop",
+    unitsres = "Units", resarea = "Res Sq Ft",
+    hh_per_res_sqft = "HH Pop / Sq Ft", hh_per_unit = "HH Pop / Unit"
+  ) |>
+  fmt_number(columns = c(tot_pop, gq_pop, hh_pop, unitsres, resarea), decimals = 0) |>
+  fmt_number(columns = hh_per_res_sqft, decimals = 4) |>
+  fmt_number(columns = hh_per_unit, decimals = 2) |>
+  tab_source_note("Even after subtracting group quarters, tiny denominator tracts (1-8 units) persist.")
+```
+
+#### Residential Neighborhoods (`>= 100` Units)
+
+```{r}
+#| label: eda-q3-tab-clean
+
+bind_rows(
+  q3_res_sqft |> mutate(metric = "Highest Household Pop / 1k Res Sq Ft"),
+  q3_res_unit |> mutate(metric = "Highest Household Pop / Res Unit")
+) |>
+  select(
+    metric, GEOID, borough, NTAName, hh_pop,
+    unitsres, resarea, hh_per_res_sqft, hh_per_unit
+  ) |>
+  gt(groupname_col = "metric") |>
+  tab_header(
+    title = md("**True Residential Crowding Across NYC Tracts**"),
+    subtitle = "Filtered to >= 500 household residents, >= 100 units, and >= 50,000 res sq ft"
+  ) |>
+  cols_label(
+    GEOID = "Tract GEOID", borough = "Borough", NTAName = "Neighborhood",
+    hh_pop = "Household Pop", unitsres = "Units", resarea = "Res Sq Ft",
+    hh_per_res_sqft = "Pop / 1k Sq Ft", hh_per_unit = "Pop / Unit"
+  ) |>
+  fmt_number(columns = c(hh_pop, unitsres, resarea), decimals = 0) |>
+  fmt_number(columns = hh_per_res_sqft, scale_by = 1000, decimals = 2) |>
+  fmt_number(columns = hh_per_unit, decimals = 2) |>
+  tab_source_note("Source: 2024 ACS-5 (B01003, B26001) & NYC PLUTO.")
+```
+
+:::
+
+::: {.detective-box}
+After looking at the table, we can see that Sunset Park (West) (Census Tract `r q3_raw_sqft$GEOID[1]`) in Brooklyn ranks first among unfiltered density as they have a total of 0.2367 residents per sq ft and 794 residents per unit. In second place of both lists we have Pelham Bay Park in the Bronx. The switch that occurred from sq ft to units did not change the top 2 of both lists, but on the other hand the rest of both top 5s did change. Snug Harbor of Staten Island went up by 2 places. The data provided by the ACS Group Quarters shows us that the raw numbers we were given could be misleading. For example, the total of 1,588 residents living in Sunset Park (West) do not live in regular apartments, but rather institutional group quarters. This flaw resulted in an inflated ratio after dividing the number by residential units. Even after the subtraction of group quarters, Pelham Bay Park (Census Tract `r q3_gq_adj$GEOID[1]`) is at the top of the residential sq ft density table with 0.1161 household residents per sq ft (154 household residents divided by 1,326 sq ft of residential space, across just 1 unit). The third and last table helps find more accurate numbers for residential crowding across NYC tracts as it filters total household residents (greater than or equal to 500), units (greater than or equal to 100), and res sq ft (greater than or equal to 50,000). The findings of the two density metrics are quite similar after the filtering process. Co-op City (Census Tract `r q3_res_sqft$GEOID[1]`), East New York-City Line, Manhattanville-West Harlem, and Springfield Gardens (North)-Rochdale Village find their way in both top 5s, with some different numerical records which cause some to rank higher/lower across the two tables.
+:::
+
+### Q4. Top 5 Non-NYC Metro Areas by Share of `r TARGET_LABEL` Residents
+
+```{r}
+#| label: eda-q4-top-cbsas
+
+q4_top_metros <- cbsa_sf |>
+  st_drop_geometry() |>
+  filter(is_metro, GEOID != "35620", !is.na(grp_share), tot_pop > 0) |>
+  arrange(desc(grp_share), desc(grp_pop)) |>
+  slice_head(n = 5) |>
+  mutate(rank = row_number())
+
+stopifnot(nrow(q4_top_metros) == 5, all(q4_top_metros$GEOID != "35620"))
+
+q4_top_metros |>
+  select(rank, NAME, tot_pop, grp_pop, grp_share, med_inc, med_rent) |>
+  gt() |>
+  tab_header(
+    title = md(paste0("**Top 5 Non-NYC Metro Areas by ", TARGET_LABEL, " Share**")),
+    subtitle = "2024 ACS 5-Year Estimates across U.S. Metropolitan Statistical Areas"
+  ) |>
+  cols_label(
+    rank = "#",
+    NAME = "Metropolitan Statistical Area (CBSA)",
+    tot_pop = "Total Pop",
+    grp_pop = paste(TARGET_LABEL, "Pop"),
+    grp_share = "Group Share",
+    med_inc = "Median Income",
+    med_rent = "Median Rent"
+  ) |>
+  fmt_number(columns = c(tot_pop, grp_pop), decimals = 0) |>
+  fmt_percent(columns = grp_share, decimals = 2) |>
+  fmt_currency(columns = c(med_inc, med_rent), decimals = 0) |>
+  data_color(columns = grp_share, palette = c("#eff6ff", AEGEAN_BLUE)) |>
+  tab_source_note("Source: 2024 ACS-5 (Tables B01003, B04006, B19013, B25064).")
+```
+
+::: {.insight-box}
+The findings here take a look at the group share of the Greek-American population in non-NYC metro areas. The number one is taken by Manchester-Nashua, NH Metro Area with a Greek population of 7,629 and the group share is at 1.79% (total area population of 426,378). Second place goes to the most populated area of the table, Boston-Cambridge-Newton, MA-NH Metro Area, with a Greek population of 59,526 and a group share of 1.20% (total area population of 4,953,354). The third place goes to Bridgeport-Stamford-Danbury, CT Metro Area with a Greek population of 10,583 and a group share of 1.11% (total area population of 956,330). The fourth and fifth place are taken by two Ohio metro areas, Youngstown-Warren and Canton-Massillon. The two have a cumulative Greek population of 8,377 and a combined group share of 1.01% (cumulative area population of 827,792). Taking a look at our findings, it's safe to say that Greek-Americans do prefer the Northeast United States. It shouldn't be a surprise that the median income and median rent are higher in New Hampshire, Massachusetts, and Connecticut than Ohio. It's also surprising how these raw headcounts are smaller than cities like Chicago and New York where a lot of Greeks live, yet the group shares of the Greek-American populations found in these 5 non-NYC metro areas are relatively high.
+:::
+
+### Q5. Ancestry Distribution in a Major Non-NYC Metro from Q4
+
+```{r}
+#| label: eda-q5-city-ancestries
+
+# Automatically choose the largest-population metro among the Top 5 in Q4
+q5_chosen_row <- q4_top_metros |>
+  arrange(desc(tot_pop)) |>
+  slice(1)
+
+CHOSEN_CBSA_GEOID <- q5_chosen_row$GEOID[1]
+
+load_metro_ancestries <- function(cbsa_geoid = CHOSEN_CBSA_GEOID,
+                                  year = ACS_YEAR,
+                                  dir = DATA_DIR) {
+  csv_path <- file.path(
+    dir, paste0("metro_ancestries_", cbsa_geoid, "_", year, ".csv")
+  )
+
+  if (!file.exists(csv_path)) {
+    acs_meta <- load_variables(year, "acs5", cache = TRUE) |>
+      select(variable = name, label)
+
+    tables_to_pull <- c("B02018", "B03001", "B04006")
+    anc_raw <- map_dfr(tables_to_pull, function(tbl) {
+      get_acs(
+        geography = "cbsa",
+        table = tbl,
+        year = year,
+        survey = "acs5"
+      ) |>
+        filter(GEOID == cbsa_geoid)
+    })
+
+    tot_row <- get_acs(
+      geography = "cbsa",
+      variables = c(total = "B01003_001"),
+      year = year,
+      survey = "acs5"
+    ) |>
+      filter(GEOID == cbsa_geoid) |>
+      mutate(label = "Total Population")
+
+    df <- anc_raw |>
+      left_join(acs_meta, by = "variable") |>
+      bind_rows(tot_row)
+
+    write_csv(df, csv_path)
+  }
+
+  read_csv(csv_path, show_col_types = FALSE)
+}
+
+q5_raw <- load_metro_ancestries()
+q5_total <- q5_raw |> filter(variable == "total") |> pull(estimate)
+q5_metro_name <- q5_raw$NAME[1]
+
+q5_all_anc <- q5_raw |>
+  filter(variable != "total", !is.na(label), !str_ends(label, ":")) |>
+  mutate(
+    ancestry = str_extract(label, "[^!]+$"),
+    ancestry = str_remove(ancestry, ", except Taiwanese")
+  ) |>
+  filter(
+    !str_detect(
+      ancestry,
+      regex(
+        "^(Not Hispanic|Other |All other|Unclassified|Two or more|American$|European$)",
+        ignore_case = TRUE
+      )
+    )
+  ) |>
+  group_by(ancestry) |>
+  summarize(estimate = max(estimate, na.rm = TRUE), .groups = "drop") |>
+  mutate(
+    share = estimate / q5_total,
+    is_target = str_detect(
+      ancestry,
+      regex(str_remove(TARGET_LABEL, "-American$"), ignore_case = TRUE)
+    )
+  ) |>
+  arrange(desc(estimate))
+
+# Always keep Top 14 plus our target ancestry group so it's visible on the chart
+q5_plot_df <- bind_rows(
+  q5_all_anc |> slice_head(n = 14),
+  q5_all_anc |> filter(is_target)
+) |>
+  distinct(ancestry, .keep_all = TRUE)
+
+ggplot(q5_plot_df, aes(x = reorder(ancestry, share), y = share, fill = is_target)) +
+  geom_col(width = 0.72) +
+  geom_text(
+    aes(label = paste0(percent(share, accuracy = 0.1), " (", comma(estimate), ")")),
+    hjust = -0.06, size = 3.2, color = AEGEAN_DARK
+  ) +
+  coord_flip() +
+  scale_y_continuous(
+    labels = percent_format(accuracy = 1),
+    expand = expansion(mult = c(0, 0.30))
+  ) +
+  scale_fill_manual(
+    values = c("FALSE" = "#94a3b8", "TRUE" = GOLD_ACCENT),
+    guide = "none"
+  ) +
+  labs(
+    title = paste("Major Reported Ancestries in", str_remove(q5_metro_name, " Metro Area")),
+    subtitle = paste0("Largest metro from Q4 | Highlighting ", TARGET_LABEL, " share (2024 ACS-5)"),
+    x = NULL,
+    y = "Share of Metro Population",
+    caption = "Source: U.S. Census Bureau, 2024 ACS-5 (Tables B02018, B03001, B04006). Groups overlap."
+  ) +
+  theme_atlas() +
+  theme(plot.title.position = "plot")
+```
+
+::: {.insight-box}
+This question specifically targets the major reported ancestries in the Boston-Cambridge-Newton, MA-NH area as it had the largest total population in the top 5 non-NYC Metro areas from Q4 with 4,953,354 residents. To no one's surprise, the Irish lead the chart with 19.8% (980,874), followed by the Italians at 11.8% (583,055), the English at 10.1% (499,378), and the Germans at 5.7% (282,978). These groups of people have some of the longest lasting roots in the area, with the first major wave coming around the mid-19th century. The ancestors of these people largely influenced the industrialization of big cities and contributed to American culture. The rise of Asian and Latino communities is also noteworthy, as they are the new wave of immigrants moving to the United States and the majority of them are most likely first to second generation. The Chinese lead (3.8% / 188,860), followed by Dominicans (3.3% / 162,289), Puerto Ricans (2.6% / 129,188), and Asian Indians (2.4% / 117,272).The Greek-American population in Boston just makes up 1.2% (59,526 residents), but is considered one of the biggest Greek communities in the United States. It goes to show how despite its relative small size it still has an influence in American society. This was created by combining three separate ACS tables which leads to overlap, some individuals in the chart have reported more than one ancestry. As a result, the percentages of the chart can't be considered mutually exclusive. 
+:::
+
+### Q6. Share of All U.S. `r TARGET_LABEL` Residents Living in NYC & Other Major Metros
+
+```{r}
+#| label: eda-q6-us-share
+
+us_grp_total <- us_totals$grp_pop[1]
+
+q6_metros <- cbsa_sf |>
+  st_drop_geometry() |>
+  filter(!is.na(grp_pop)) |>
+  mutate(pct_of_us_grp = grp_pop / us_grp_total) |>
+  arrange(desc(grp_pop))
+
+q6_top10 <- q6_metros |>
+  slice_head(n = 10) |>
+  mutate(cum_pct_us = cumsum(pct_of_us_grp)) |>
+  select(NAME, grp_pop, pct_of_us_grp, cum_pct_us, grp_share)
+
+q6_nyc_row <- q6_metros |> filter(GEOID == "35620")
+
+q6_top10 |>
+  gt() |>
+  tab_header(
+    title = md(paste0("**National Concentration: Top 10 Metros for ", TARGET_LABEL, "s**")),
+    subtitle = paste0(
+      "Out of ", comma(us_grp_total), " ", TARGET_LABEL, " residents nationwide (2024 ACS-5)"
+    )
+  ) |>
+  cols_label(
+    NAME = "Metropolitan Area",
+    grp_pop = paste(TARGET_LABEL, "Pop"),
+    pct_of_us_grp = "% of All U.S.",
+    cum_pct_us = "Cumulative % of U.S.",
+    grp_share = "Local Metro Share"
+  ) |>
+  fmt_number(columns = grp_pop, decimals = 0) |>
+  fmt_percent(columns = c(pct_of_us_grp, cum_pct_us, grp_share), decimals = 2) |>
+  tab_style(
+    style = cell_fill(color = "#fffbeb"),
+    locations = cells_body(rows = str_detect(NAME, "New York-Newark"))
+  ) |>
+  tab_source_note("Source: 2024 ACS-5 CBSA and national (geography = 'us') tables.")
+```
+
+::: {.insight-box}
+The clear winner here is the New York-Newark-Jersey City, NY-NJ Metro Area which has a Greek-American population of 152,677 and makes up 12.69% of the total Greek-American population in the United States. Major areas like Chicago-Naperville-Elgin, IL-IN Metro Area and Boston-Cambridge-Newton, MA-NH Metro Area combined have a smaller Greek-American population than the New York-Newark-Jersey City, NY-NJ Metro Area with 142,032 residents. From the table we can say that Greek-Americans mostly reside in the Northeast and Midwest U.S., but a decent amount reside on the West Coast (Los Angeles-Long Beach-Anaheim, CA Metro Area, San Francisco-Oakland-Fremont, CA Metro Area) and in the Southeast (Tampa-St. Petersburg-Clearwater, FL Metro Area, Miami-Fort Lauderdale-West Palm Beach, FL Metro Area). Despite being far away from motherland, they choose to reside by cities near the water. The top 3 metro areas, NYC, Chicago, and Boston, make up 24.49% of the Greek-American population in the United States. The top 10 areas in the table combined represent 39.94% of the total Greek-American population. Despite having a larger Greek-American community, New York City's local share is at 0.77%, largely influenced by its size and the amount of different ethnicities living there. As we discussed earlier, in regards to local concentration, Boston holds a higher group share than NYC at 1.20%.
+:::
+
+### Q7. Population vs. Housing Supply Across NYC Tracts (Linked Interactive — Extra Credit #1)
+
+```{r}
+#| label: eda-q7-linked-housing
+#| fig-height: 5
+
+q7_df <- nyc_tract_master |>
+  filter(tot_pop > 50, unitsres > 10, resarea > 10000) |>
+  mutate(
+    tooltip_txt = paste0(
+      "<b>", NTAName, "</b> (", borough, ")<br>",
+      "Tract: ", GEOID, "<br>",
+      "Population: ", comma(tot_pop), "<br>",
+      "Res. Units: ", comma(unitsres), "<br>",
+      "Res. Area: ", comma(round(resarea / 1e6, 2)), "M sq ft<br>",
+      "Pop/Unit: ", round(pop_per_unit, 2)
+    )
+  )
+
+p_units <- ggplot(q7_df, aes(x = unitsres, y = tot_pop, color = borough)) +
+  geom_point_interactive(
+    aes(tooltip = tooltip_txt, data_id = GEOID),
+    alpha = 0.45, size = 1.4
+  ) +
+  geom_smooth(
+    aes(group = 1),
+    method = "lm", se = FALSE, color = AEGEAN_DARK,
+    linetype = "dashed", linewidth = 0.85
+  ) +
+  geom_smooth(
+    aes(group = 1),
+    method = "gam", se = FALSE, color = GOLD_ACCENT, linewidth = 1
+  ) +
+  scale_x_continuous(labels = label_number(scale_cut = cut_short_scale())) +
+  scale_y_continuous(labels = label_number(scale_cut = cut_short_scale())) +
+  scale_color_brewer(palette = "Dark2") +
+  labs(
+    title = "Population vs. Residential Units",
+    x = "Residential Units (PLUTO)",
+    y = "Tract Population (ACS-5)",
+    color = "Borough"
+  ) +
+  theme_atlas(base_size = 10)
+
+p_area <- ggplot(q7_df, aes(x = resarea / 1e6, y = tot_pop, color = borough)) +
+  geom_point_interactive(
+    aes(tooltip = tooltip_txt, data_id = GEOID),
+    alpha = 0.45, size = 1.4
+  ) +
+  geom_smooth(
+    aes(group = 1),
+    method = "lm", se = FALSE, color = AEGEAN_DARK,
+    linetype = "dashed", linewidth = 0.85
+  ) +
+  geom_smooth(
+    aes(group = 1),
+    method = "gam", se = FALSE, color = GOLD_ACCENT, linewidth = 1
+  ) +
+  scale_y_continuous(labels = label_number(scale_cut = cut_short_scale())) +
+  scale_color_brewer(palette = "Dark2") +
+  labs(
+    title = "Population vs. Residential Floor Area",
+    x = "Residential Floor Area (Millions of sq ft)",
+    y = NULL,
+    color = "Borough"
+  ) +
+  theme_atlas(base_size = 10)
+
+combined_q7 <- (p_units + p_area) +
+  plot_layout(guides = "collect") +
+  plot_annotation(
+    title = "Linked View: How Closely Does NYC Population Track Housing Supply?",
+    subtitle = "Hover any tract to highlight it across both panels | Dashed Blue = OLS Linear, Solid Gold = GAM Smooth",
+    caption = "Source: NYC PLUTO & 2024 ACS-5."
+  ) &
+  theme(legend.position = "bottom")
+
+girafe(
+  ggobj = combined_q7,
+  width_svg = 10,
+  height_svg = 5,
+  options = list(
+    opts_hover(css = "fill:#d97706;stroke:#083d77;stroke-width:1.5px;opacity:1;r:4pt;"),
+    opts_hover_inv(css = "opacity:0.15;"),
+    opts_tooltip(css = "background:#083d77;color:white;padding:6px 10px;border-radius:6px;font-size:12px;")
+  )
+)
+
+r2_units <- summary(lm(tot_pop ~ unitsres, data = q7_df))$r.squared
+r2_area <- summary(lm(tot_pop ~ resarea, data = q7_df))$r.squared
+```
+
+::: {.insight-box}
+As we can see here, the two scatter plots above are mostly identical and quite linear, but they show a difference in the upper tail. The blue linear line and gold smooth curve follow each other and show a strong positive relationship. Around the 5,000 unit / 4.5–5M sq ft mark, the gold curve flattens out around the 8,000 resident mark and dips down to the right. This shows that the relationship isn't strictly linear across the charts. The shapes and slopes of both residential units and floor area are also similar and seem to track the population almost identically. Based on the findings, we can refer to previous insight regarding the residential units in Manhattan (purple). Manhattan is placed on the far right (3K-10K+ units, 3M-8M+ sq ft) and plenty of its tracts are found below the dashed blue line. This shows us once again that Manhattan houses solo renters and smaller households in general, as well as studios. In comparison, boroughs like the Bronx, Brooklyn, and Queens often find themselves above the blue line which means that they are made up of more family households or households that consist of more residents in general.
+:::
+
+### Q8. Neighborhoods (NTAs) with the Tallest Buildings
+
+```{r}
+#| label: eda-q8-tallest-ntas
+
+pluto_with_nta <- pluto_df |>
+  inner_join(
+    tract_nta_crosswalk |> select(GEOID, NTA2020, NTAName, BoroName),
+    by = "GEOID"
+  )
+
+# Data Quality Audit: identify implausible floor counts (> 120 floors;
+# tallest building in NYC is One World Trade Center at 104 floors).
+q8_anomalies <- pluto_with_nta |>
+  filter(!is.na(numfloors), numfloors > 120) |>
+  select(borough, NTAName, address, numfloors)
+
+q8_height <- pluto_with_nta |>
+  filter(!is.na(numfloors), numfloors > 0, numfloors <= 120) |>
+  group_by(NTA2020, NTAName, BoroName) |>
+  summarize(
+    max_floors = max(numfloors, na.rm = TRUE),
+    n_highrise_30 = sum(numfloors >= 30, na.rm = TRUE),
+    p95_floors = quantile(numfloors, probs = 0.95, na.rm = TRUE),
+    mean_floors = mean(numfloors, na.rm = TRUE),
+    .groups = "drop"
+  ) |>
+  arrange(desc(max_floors), desc(n_highrise_30)) |>
+  slice_head(n = 10)
+
+stopifnot(nrow(q8_height) == 10, max(q8_height$max_floors) <= 120)
+
+q8_height |>
+  gt() |>
+  tab_header(
+    title = md("**NYC's Vertical Skyline: Top 10 NTAs by Tallest Buildings**"),
+    subtitle = "Cleaned PLUTO floor counts (excluding 1 erroneous 342.87-floor Borough Park record)"
+  ) |>
+  cols_label(
+    NTA2020 = "NTA",
+    NTAName = "Neighborhood",
+    BoroName = "Borough",
+    max_floors = "Tallest (Floors)",
+    n_highrise_30 = "Towers >= 30 Fl",
+    p95_floors = "95th Pct Floors",
+    mean_floors = "Mean Floors"
+  ) |>
+  fmt_number(columns = c(max_floors, n_highrise_30), decimals = 0) |>
+  fmt_number(columns = c(p95_floors, mean_floors), decimals = 1) |>
+  data_color(columns = n_highrise_30, palette = c("#eff6ff", AEGEAN_BLUE)) |>
+  tab_source_note("Source: NYC PLUTO (numfloors). Excluded anomalous lot at 1454 39th St, Brooklyn (342.87 floors).")
+```
+
+::: {.detective-box}
+For this table, we had to exclude 1454 39th St, Brooklyn, which has 342.87 floors as it is a typo and would have occupied first place. To no one's surprise, Manhattan makes up the majority of the neighborhoods with the tallest buildings, with Financial District–Battery Park City coming first with 104 floors as well as the highest average height with 16.3 floors. The second place goes to Midtown South–Flatiron–Union Square with 102 floors and an average height of 10.0 floors, and the third place goes to Midtown-Times Square with 98 floors and an average height of 15.2 floors. When it comes to density, it is important to note that Midtown-Times Square has the biggest cluster of skyscrapers in a single location with 188 buildings having 30 or more floors. Other areas like Chinatown-Two Bridges make the list of the city's tallest buildings, but they don't have the density of Midtown-Times Square. Brooklyn and Queens are starting to develop more tall buildings, whereas the remaining two boroughs, Staten Island and the Bronx, have no entries in the list.
+:::
+
+### Q9. Spatial Distribution of Population Density Across NYC (Interactive Map — Extra Credit #1)
+
+```{r}
+#| label: eda-q9-density-map
+#| fig-height: 6.5
+
+q9_map_sf <- nyc_nta_pop_sf |>
+  mutate(
+    dens_plot = if_else(NTAType == "0" & pop_per_sq_mi > 0, pop_per_sq_mi, NA_real_),
+    tooltip_txt = paste0(
+      "<b>", NTAName, "</b> (", BoroName, ")<br>",
+      "Population: ", comma(tot_pop), "<br>",
+      "Density: ", comma(round(pop_per_sq_mi)), " / sq mi<br>",
+      "Median Income: ", dollar(round(w_med_inc))
+    )
+  )
+
+p_q9_map <- ggplot(q9_map_sf) +
+  geom_sf_interactive(
+    aes(fill = dens_plot, tooltip = tooltip_txt, data_id = NTA2020),
+    color = "white", linewidth = 0.15
+  ) +
+  scale_fill_viridis_c(
+    option = "magma",
+    direction = -1,
+    trans = "sqrt",
+    na.value = "#e2e8f0",
+    labels = label_number(scale_cut = cut_short_scale()),
+    name = "Residents / sq mi\n(sqrt scale)"
+  ) +
+  labs(
+    title = "Population Density Across New York City Neighborhoods (2020 NTAs)",
+    subtitle = "Hover over any neighborhood to inspect population, density, and median income",
+    caption = "Source: 2024 ACS-5 & NYC DCP 2020 NTAs. Parks, airports, and cemeteries shaded gray."
+  ) +
+  theme_void(base_size = 11) +
+  theme(
+    plot.title = element_text(face = "bold", color = AEGEAN_DARK),
+    plot.subtitle = element_text(color = "#475569", margin = margin(b = 8)),
+    plot.caption = element_text(color = "#64748b", hjust = 0),
+    legend.position = "right"
+  )
+
+girafe(
+  ggobj = p_q9_map,
+  width_svg = 9,
+  height_svg = 6.5,
+  options = list(
+    opts_hover(css = "stroke:#000000;stroke-width:1.4px;cursor:pointer;"),
+    opts_tooltip(css = "background:#083d77;color:white;padding:6px 10px;border-radius:6px;font-size:12px;")
+  )
+)
+```
+
+::: {.insight-box}
+Once again, Manhattan is the dominant borough in the data presented with Upper East Side-Yorkville and Upper West Side-Lincoln Square taking first and second place with 160,486 residents / sq mi and 123,372 residents / sq mi respectively (the darker the location is shown the more dense it is). Purple and red/orange spots found across the map (typically in Uptown Manhattan, the Bronx, parts of Brooklyn, and Queens) match subway lines and show us that areas with subway corridors have more density. In contrast, many locations in Staten Island and the Rockaways are marked with a light yellow color, an indication of low population density. These indications also tell us that there's more single-family homes and larger family households than single tenant apartments (like the ones in Manhattan) in these parts of New York City. Going back to the findings of Q2, Upper East Side-Lenox Hill-Roosevelt Island had the fewest residents per unit with 1.28. When it comes to density though, neighboring Upper East Side-Yorkville has the highest across NYC. This shows how tall apartment towers pack those smaller units onto a small land footprint, and how single tenants are clustered in the area as they find smaller apartments for housing or even studios.
+:::
+
+### Q10. How Many New Yorkers Live in "Primarily Commercial" Areas?
+
+```{r}
+#| label: eda-q10-commercial-prep
+
+# Aggregate commercial & residential area at the neighborhood (NTA) level
+q10_nta_area <- nyc_tract_master |>
+  filter(!is.na(NTA2020)) |>
+  group_by(NTA2020, NTAName, borough) |>
+  summarize(
+    comarea = sum(comarea, na.rm = TRUE),
+    resarea = sum(resarea, na.rm = TRUE),
+    tot_pop = sum(tot_pop, na.rm = TRUE),
+    .groups = "drop"
+  ) |>
+  mutate(
+    com_share = if_else((comarea + resarea) > 0, comarea / (comarea + resarea), NA_real_)
+  )
+
+nyc_total_pop <- sum(nyc_tract_master$tot_pop, na.rm = TRUE)
+
+q10_thresholds <- c(0.40, 0.50, 0.60, 0.75)
+
+q10_sensitivity <- map_dfr(q10_thresholds, function(thr) {
+  q10_nta_area |>
+    filter(!is.na(com_share), com_share >= thr) |>
+    summarize(
+      definition = paste0("Commercial Share >= ", percent(thr)),
+      n_ntas = n(),
+      residents = sum(tot_pop, na.rm = TRUE),
+      pct_nyc_pop = residents / nyc_total_pop
+    )
+})
+
+q10_baseline <- q10_sensitivity |> filter(definition == "Commercial Share >= 50%")
+
+q10_top_com_ntas <- q10_nta_area |>
+  filter(!is.na(com_share), com_share >= 0.50) |>
+  arrange(desc(tot_pop)) |>
+  slice_head(n = 10)
+```
+
+::: {.panel-tabset}
+
+#### Threshold Sensitivity (NTA-Level)
+
+```{r}
+#| label: eda-q10-tab-sens
+
+q10_sensitivity |>
+  gt() |>
+  tab_header(
+    title = md("**New Yorkers Living in 'Primarily Commercial' Neighborhoods (NTAs)**"),
+    subtitle = "Sensitivity across commercial share of built area: comarea / (comarea + resarea)"
+  ) |>
+  cols_label(
+    definition = "Classification Rule",
+    n_ntas = "Qualifying NTAs",
+    residents = "Estimated Residents",
+    pct_nyc_pop = "% of NYC Population"
+  ) |>
+  fmt_number(columns = c(n_ntas, residents), decimals = 0) |>
+  fmt_percent(columns = pct_nyc_pop, decimals = 2) |>
+  tab_style(
+    style = cell_fill(color = "#eff6ff"),
+    locations = cells_body(rows = definition == "Commercial Share >= 50%")
+  ) |>
+  tab_source_note("Source: NYC PLUTO & 2024 ACS-5.")
+```
+
+#### Top 10 Commercial-Dominant Neighborhoods
+
+```{r}
+#| label: eda-q10-tab-top
+
+q10_top_com_ntas |>
+  select(NTAName, borough, com_share, tot_pop) |>
+  gt() |>
+  tab_header(
+    title = md("**Most Populous Commercial-Dominant NYC Neighborhoods (>= 50% Commercial)**"),
+    subtitle = "Mixed-use hubs where tens of thousands live alongside major commercial districts"
+  ) |>
+  cols_label(
+    NTAName = "Neighborhood (NTA)",
+    borough = "Borough",
+    com_share = "Commercial Share",
+    tot_pop = "Estimated Residents"
+  ) |>
+  fmt_percent(columns = com_share, decimals = 1) |>
+  fmt_number(columns = tot_pop, decimals = 0) |>
+  data_color(columns = com_share, palette = c("#fffbeb", GOLD_ACCENT)) |>
+  tab_source_note("Source: NYC PLUTO & 2024 ACS-5.")
+```
+
+:::
+
+::: {.insight-box}
+The data shown above shows us that at the >= 50% commercial cutoff, 70 NTAs qualify as "primarily commercial" areas, housing 409,261 residents and making up 4.82% of the city's population. The threshold in this table is important; if the cutoff was at >= 40% the number of neighborhoods would increase by 16, but the population more than doubles (4.82% to 11.96%). On the other hand, if the cutoff was at >= 75% the resident number would fall to 30,145 (0.36%), showing us that these NTAs are mostly industrial, or places with a lot of offices. When we dive deeper and look at the places that make up the >= 50% cutoff, we can see that Manhattan once again holds the majority (7/10) of the Most Populous Commercial-Dominant NYC Neighborhoods. Midtown-Times Square has the biggest commercial share in the list with 88.5%, but has the third lowest number of estimated residents. Chelsea-Hudson Yards has the most estimated residents with 62,960 and a commercial share of 59.3%. It is also important to note that Financial District-Battery Park City has an estimated resident count of 48,198 and a commercial share of 70.5%, showing us that it's becoming more residential as time goes by. The list is made up of 3 non-Manhattan neighborhoods. Two are in Brooklyn: Sunset Park (West) with the second highest count of estimated residents at 50,926 and a commercial share of 64.6%, and Downtown Brooklyn-DUMBO-Boerum Hill with 39,977 residents and 52.9%. Sunnyside is Queens' only representative here, but managed to squeeze itself into the top 5 of the list with 46,879 estimated residents and 51.1% commercial share. I found Sunnyside, Queens making the top 5 of such a list surprising; I would think that areas like Flushing or Long Island City would make the list instead.
+:::
+
+---
+
+## Task 7: *Welcomed by the New Colossus* — Atlas of American Communities Entry
+
+::: {.atlas-banner}
+## Greek Spirit and Resilience: How Greek Immigrants Transformed Astoria's Ditmars-Steinway
+
+*An Entry for Welcomed by the New Colossus: An Atlas of American Communities*
+:::
+
+```{r}
+#| label: task7-metrics
+
+nyc_grp_total <- sum(nyc_tracts_sf$grp_pop, na.rm = TRUE)
+nyc_pop_total <- sum(nyc_tracts_sf$tot_pop, na.rm = TRUE)
+nyc_grp_share <- nyc_grp_total / nyc_pop_total
+
+top_nyc_ntas <- nyc_nta_pop_sf |>
+  st_drop_geometry() |>
+  filter(NTAType == "0", tot_pop >= 1000) |>
+  arrange(desc(grp_share)) |>
+  slice_head(n = 6)
+
+top_nta_1 <- top_nyc_ntas |> slice(1)
+top_cbsa_pop <- cbsa_sf |>
+  st_drop_geometry() |>
+  arrange(desc(grp_pop)) |>
+  slice(1)
+
+# Extra Credit #2: Socioeconomic comparison of Greek-American enclaves (>= 3% share) vs. NYC
+enclave_econ <- nyc_nta_pop_sf |>
+  st_drop_geometry() |>
+  filter(NTAType == "0", tot_pop >= 1000) |>
+  mutate(
+    enclave_tier = if_else(
+      grp_share >= 0.03,
+      paste0("High ", TARGET_LABEL, " Enclaves (>= 3% Share)"),
+      "Rest of NYC"
+    )
+  ) |>
+  group_by(enclave_tier) |>
+  summarize(
+    n_ntas = n(),
+    avg_income = weighted.mean(w_med_inc, w = tot_pop, na.rm = TRUE),
+    avg_rent = weighted.mean(w_med_rent, w = tot_pop, na.rm = TRUE),
+    avg_fb_share = sum(for_born, na.rm = TRUE) / sum(tot_pop, na.rm = TRUE),
+    .groups = "drop"
+  )
+```
+
+::: {.kpi-grid}
+::: {.kpi-card}
+[U.S. Greek-American Pop]{.kpi-label}
+[`r comma(us_grp_total)`]{.kpi-value}
+:::
+
+::: {.kpi-card}
+[NYC Five-Borough Pop]{.kpi-label}
+[`r comma(nyc_grp_total)`]{.kpi-value}
+:::
+
+::: {.kpi-card}
+[Top NYC Enclave]{.kpi-label}
+[`r top_nta_1$NTAName` (`r percent(top_nta_1$grp_share, accuracy = 0.1)`)]{.kpi-value}
+:::
+
+::: {.kpi-card}
+[#1 U.S. Metro Hub]{.kpi-label}
+[`r str_extract(top_cbsa_pop$NAME, "^[^,-]+")` (`r comma(top_cbsa_pop$grp_pop)`)]{.kpi-value}
+:::
+:::
+
+Walk down the stairs of Astoria-Ditmars Blvd subway station, make a right on 23rd Avenue and 29th Street, on the right hand side you will see one of Astoria's oldest and most historic staples, Stamatis Restaurant. Working there for the last four years made understand the true meaning of Greek spirit and resilience. Owned by Stamatis Bililis, a Greek-American immigrant who was targeted by the Greek junta and moved to the United States in February of 1970, Stamatis Restaurant was one of the first Greek_American staples of Astoria and today is considered one of the longest lasting Greek business across the United States. As highlighted by the Hellenic American Project and Estiator, and his family members, the restaurant captures the massive wave of Greek immigrants that entered the United States post 1965. According to the findings of Queens College, more than 160,000 Greeks made their way here, seeking liberties and opportunities for a better life. Over a century later, the restaurant stands strong despite the multiple changes that take place in the city as years go by. 
+
+::: {layout-ncol=2 .photo-frame}
+![**Stamatis Restaurant** (29-09 23rd Ave, Astoria) — A cornerstone of New York's "Little Athens" since 1990. *(Photo via [Tripadvisor](https://www.tripadvisor.com/Restaurant_Review-g29837-d484370-Reviews-Stamatis-Astoria_Queens_New_York.html))*](stamatis.jpg)
+
+![**Omonia Cafe** — Classic Greek pastries and coffee culture spanning Astoria and Bay Ridge. *(Photo via [Industry Magazine](https://industrym.com/ode-to-a-grecian-cafe/))*](omonia.jpg)
+:::
+
+As we can see at **Map 1**, the long lasting neighborhood presence of Greeks in Astoria represents the highest concentration of the Greek-American population at 11.4%, followed by Whitestone (9.3%) and Bayside (6.1%). The first location outside of Queens in the two charts is Bay Ridge, Brooklyn at 3.6%. If you hover over other NYC neighboords it shows how the enclave of Astoria-Ditmars-Steinway has a median income of $100,684, data which is backed up by the **Socioeconomic Snapshot** table found below. Enclaves that have a minimum 3% share have a weighted hosuehold income of $103,218, which is about $15,000 higher than a total of 186 remaining neighborhoods and surprisngly all share a similar foreign-born share (35.9% to 36.7%) showing how New York City remains a popular destination for foreign born Greeks and how large enclaves make it easier for them to settle here. 
+
+If we take a look at **Map 2**, we will see that Astoria is a part of a more complex story. The New York City area has the highest estimate of Greek-Americans with 152,677 residents out of the 1,203,356 Greek-Americans nationwide in the 2024 ACS 5-Year estimates. In second place we have Chicago with 82,506 residents, and at third we have Boston with 59,526 residents. By looking at the bigger picture, we can see that the top 10 metro areas make up around 39.94% of United States' Greek population. As documented by Queens College, it is not a coincidence that 39.94% of Greeks reside in the Northeast and Midwest. From 1890 to 1921, the United States experienced the first wave of Greek immigrants who fled the country following the economic crisis of 1893. The number of immigrants was estimated to be more than 400,000. According to VCU Scholars Compass The newly arrived immigrants occupied urban cities during the second industrial revolution as they were able to find jobs in the steel industry, textile mills, and ports. Some of these immigrants were sponge divers and helped built what we know today as Tarpon Springs, one of America's biggest Greek enclaves, proving once again how influential Greeks have been in modern American history. **Map 2** also takes a look at the gap that exists between size and concentration. In regards to local share, New York sits at 0.77% whereas cities like Manchester–Nashua, New Hampshire and Boston are at 1.79% and 1.20% respectively, certainly influenced by the large population of the area compared to the other two . Greeks may not have the highest group share percentages compared to other ethnic groups,but their presence and influence can't be overlooked. 
+
+::: {.photo-frame}
+![**The Greek Village in Tarpon Springs, Florida** — Dodecanese Boulevard, anchor of America's historic sponge-diving enclave. *(Photo via [Visit St. Pete-Clearwater](https://www.facebook.com/VisitStPeteClearwater/posts/with-its-narrow-streets-whitewashed-buildings-rich-greek-culture-and-sponge-dock/1028417972664181/))*](tarpon_springs.jpg){width="70%" fig-align="center"}
+:::
+
+The merging of the maps and neighborhoods structures tell the story of the American Dream. Greek-Americans were able to assimiliate and become influential in the United States without losing their passion and love for the motherland. Many of them worked hard and built businesses from the ground up, and their kids got access to higher education, showing a trend of upward mobility. While the rise of rents and the shifts that happen from generation to generation have caused many Greek-Americans to move to quieter, less populated areas like Long Island and some parts of Florida, Astoria–Ditmars–Steinway remains the heart of Greek culture in the United States. A simple trip in the area, visiting Stamatis for lunch, drinking coffee at Omonoia, or lighting up a candle in one of the many Greek churches across Astoria is enough for an individual to see how resilient the community has been throughout the decades. Its unbreakable spirit, work ethic, and hospitality combined create an amazing community that despite its size has played a significant role in American culture. 
+
+::: {.photo-frame style="max-width: 760px; margin: 1.5rem auto;"}
+{{< video https://www.youtube.com/watch?v=UGVyLnYwyME title="Greek Euro 2004 Astoria Celebration" >}}
+
+**Euro 2004 in "Little Athens":** Astoria's streets erupt in blue and white after Greece's historic UEFA Euro 2004 championship. *(Video: [Anthony Zachariadis via YouTube](https://www.youtube.com/watch?v=UGVyLnYwyME))*
+
+* **Euro 2004 Astoria Celebration Video:** Anthony Zachariadis, ["Greek Euro 2004 Astoria Celebration"](https://www.youtube.com/watch?v=UGVyLnYwyME) (YouTube, February 20, 2007)
+:::
+
+
+### Map 1 (Linked with Socioeconomic Context): Where `r TARGET_LABEL` New Yorkers Live
+
+```{r}
+#| label: task7-map1-nyc-linked
+#| fig-height: 5.8
+
+atlas_nyc_sf <- nyc_nta_pop_sf |>
+  mutate(
+    grp_share_plot = if_else(NTAType == "0" & tot_pop >= 500, grp_share, NA_real_),
+    tooltip_txt = paste0(
+      "<b>", NTAName, "</b> (", BoroName, ")<br>",
+      TARGET_LABEL, " Pop: ", comma(grp_pop), " (", percent(grp_share, accuracy = 0.1), ")<br>",
+      "Foreign-Born Share: ", percent(fb_share, accuracy = 0.1), "<br>",
+      "Median Income: ", dollar(round(w_med_inc)), "<br>",
+      "Median Rent: ", dollar(round(w_med_rent))
+    )
+  )
+
+p_atlas_nyc_map <- ggplot(atlas_nyc_sf) +
+  geom_sf_interactive(
+    aes(fill = grp_share_plot, tooltip = tooltip_txt, data_id = NTA2020),
+    color = "white", linewidth = 0.12
+  ) +
+  scale_fill_gradientn(
+    colors = c("#f8fafc", "#bae6fd", "#0284c7", "#083d77", "#d97706"),
+    trans = "sqrt",
+    na.value = "#e2e8f0",
+    labels = percent_format(accuracy = 1),
+    name = paste0(TARGET_LABEL, "\nShare (sqrt)")
+  ) +
+  labs(title = "NYC Neighborhood Concentration") +
+  theme_void(base_size = 10) +
+  theme(
+    plot.title = element_text(face = "bold", color = AEGEAN_DARK),
+    legend.position = "bottom",
+    legend.key.width = unit(1.3, "cm")
+  )
+
+atlas_nyc_pts <- atlas_nyc_sf |>
+  st_drop_geometry() |>
+  filter(NTAType == "0", tot_pop >= 1000, !is.na(w_med_inc))
+
+p_atlas_nyc_econ <- ggplot(
+  atlas_nyc_pts,
+  aes(x = w_med_inc, y = grp_share, size = tot_pop, color = BoroName)
+) +
+  geom_point_interactive(
+    aes(tooltip = tooltip_txt, data_id = NTA2020),
+    alpha = 0.72
+  ) +
+  scale_x_continuous(labels = label_dollar(scale_cut = cut_short_scale())) +
+  scale_y_continuous(labels = percent_format(accuracy = 1)) +
+  scale_size_continuous(range = c(1.5, 6), guide = "none") +
+  scale_color_brewer(palette = "Dark2", name = "Borough") +
+  guides(color = guide_legend(nrow = 2, byrow = TRUE, override.aes = list(size = 3))) +
+  labs(
+    title = "Enclave Share vs. Median Income",
+    x = "Neighborhood Median Household Income",
+    y = paste(TARGET_LABEL, "Share")
+  ) +
+  theme_atlas(base_size = 10) +
+  theme(
+    legend.position = "bottom",
+    legend.title = element_text(size = 9),
+    legend.text = element_text(size = 8.5),
+    plot.margin = margin(5, 12, 5, 5)
+  )
+
+linked_nyc_atlas <- (p_atlas_nyc_map | p_atlas_nyc_econ) +
+  plot_layout(widths = c(1.05, 1)) +
+  plot_annotation(
+    title = paste0(TARGET_LABEL, " Communities Across New York City & Their Economic Profile"),
+    subtitle = "Hover any neighborhood on the map or scatterplot to cross-highlight (2024 ACS-5)",
+    caption = "Source: 2024 ACS-5 (Tables B01003, B04006, B05002, B19013, B25064) & NYC DCP 2020 NTAs."
+  )
+
+girafe(
+  ggobj = linked_nyc_atlas,
+  width_svg = 11,
+  height_svg = 5.8,
+  options = list(
+    opts_hover(css = "stroke:#d97706;stroke-width:2px;opacity:1;cursor:pointer;"),
+    opts_hover_inv(css = "opacity:0.2;"),
+    opts_tooltip(css = "background:#083d77;color:white;padding:6px 10px;border-radius:6px;font-size:12px;")
+  )
+)
+```
+
+
+
+### Map 2: National Footprint Across U.S. Metropolitan Areas
+
+```{r}
+#| label: task7-map2-us
+#| fig-height: 5.8
+
+cbsa_pts_sf <- cbsa_sf |>
+  filter(!str_detect(NAME, ", PR"), is_metro, grp_pop >= 1500) |>
+  st_point_on_surface() |>
+  tigris::shift_geometry() |>
+  mutate(
+    pct_us = grp_pop / us_grp_total,
+    tooltip_txt = paste0(
+      "<b>", NAME, "</b><br>",
+      TARGET_LABEL, " Pop: ", comma(grp_pop), "<br>",
+      "Local Metro Share: ", percent(grp_share, accuracy = 0.1), "<br>",
+      "Share of U.S. Total: ", percent(pct_us, accuracy = 0.1), "<br>",
+      "Median Income: ", dollar(round(med_inc))
+    )
+  )
+
+p_us_map <- ggplot() +
+  geom_sf(
+    data = us_states_sf,
+    fill = "#f1f5f9", color = "#cbd5e1", linewidth = 0.25
+  ) +
+  geom_sf_interactive(
+    data = cbsa_pts_sf,
+    aes(
+      size = grp_pop,
+      fill = grp_share,
+      tooltip = tooltip_txt,
+      data_id = GEOID
+    ),
+    shape = 21, color = AEGEAN_DARK, stroke = 0.35, alpha = 0.88
+  ) +
+  scale_size_area(
+    max_size = 14,
+    labels = label_number(scale_cut = cut_short_scale()),
+    name = paste(TARGET_LABEL, "\nPopulation")
+  ) +
+  scale_fill_gradientn(
+    colors = c("#e0f2fe", "#38bdf8", "#0d5eaf", "#083d77", "#d97706"),
+    trans = "sqrt",
+    labels = percent_format(accuracy = 0.2),
+    name = "Local Metro\nShare"
+  ) +
+  labs(
+    title = paste0("National Hubs of the ", TARGET_LABEL, " Community"),
+    subtitle = "Metropolitan Statistical Areas with >= 1,500 residents | Bubble size = total count, color = local share",
+    caption = "Source: U.S. Census Bureau, 2024 ACS 5-Year Estimates. Alaska & Hawaii shifted for display."
+  ) +
+  theme_void(base_size = 11) +
+  theme(
+    plot.title = element_text(face = "bold", color = AEGEAN_DARK),
+    plot.subtitle = element_text(color = "#475569", margin = margin(b = 8)),
+    plot.caption = element_text(color = "#64748b", hjust = 0),
+    legend.position = "right"
+  )
+
+girafe(
+  ggobj = p_us_map,
+  width_svg = 9.5,
+  height_svg = 5.6,
+  options = list(
+    opts_hover(css = "stroke:#000000;stroke-width:1.6px;opacity:1;cursor:pointer;"),
+    opts_tooltip(css = "background:#083d77;color:white;padding:6px 10px;border-radius:6px;font-size:12px;")
+  )
+)
+```
+
+### Socioeconomic Snapshot: Greek-American Enclaves vs. Rest of NYC (Extra Credit #2)
+
+```{r}
+#| label: task7-ec2-table
+
+enclave_econ |>
+  gt() |>
+  tab_header(
+    title = md(paste0("**Socioeconomic Profile: ", TARGET_LABEL, " Enclaves vs. Rest of NYC**")),
+    subtitle = "Population-weighted neighborhood averages from additional ACS-5 tables (B19013, B25064, B05002)"
+  ) |>
+  cols_label(
+    enclave_tier = "NYC Neighborhood Tier",
+    n_ntas = "NTAs",
+    avg_income = "Weighted Median Income",
+    avg_rent = "Weighted Median Rent",
+    avg_fb_share = "Foreign-Born Share"
+  ) |>
+  fmt_currency(columns = c(avg_income, avg_rent), decimals = 0) |>
+  fmt_percent(columns = avg_fb_share, decimals = 1) |>
+  tab_style(
+    style = cell_fill(color = "#eff6ff"),
+    locations = cells_body(rows = 1)
+  ) |>
+  tab_source_note("Source: 2024 ACS 5-Year Estimates aggregated from Census Tracts to 2020 NTAs.")
+```
+
+
+
+### Sources & References
+
+#### Historical & Data Sources
+* **Hellenic American Project (Queens College, CUNY):** [Greek Immigration in the United States: A Historical Overview](https://www.hapsoc.org/greek-immigration-in-the-united-states-a-historical-overview/) & [Oral History Archive — Stamatis Bililis (Stamatis Taverna)](https://www.hapsoc.org/stamatis-bililis-stamatis-taverna-immigrant-gen/)
+* **Estiator Magazine:** [Estiator's Lifetime Achievement Honoree: Stamatis Bililis](https://www.estiator.com/estiators-lifetime-achievement-honoree-stamatis-bililis/)
+* **Queens College, CUNY:** [Hellenic Presence in America](https://www.qc.cuny.edu/academics/academic-senate/wp-content/uploads/sites/326/2022/05/HELLENIC-PRESENCE-IN-AMERICA-NA.pdf)
+* **Migration Policy Institute:** [Greece: A History of Migration](https://www.migrationpolicy.org/journal/country-profile/greece-history-migration)
+* **Virginia Commonwealth University (VCU Scholars Compass):** [Early Greek Settlement Routes in the United States](https://scholarscompass.vcu.edu/cgi/viewcontent.cgi?article=4472&context=etd)
+* **National Geographic:** [Why Tarpon Springs, Florida, Is Known as 'Little Greece'](https://www.nationalgeographic.com/travel/article/tarpon-springs-florida-greece)
+* **Primary Data Sources:** U.S. Census Bureau, 2024 American Community Survey (ACS) 5-Year Estimates (Tables `B01003`, `B04006`, `B05002`, `B19013`, `B25064`); NYC Department of City Planning (DCP), 2020 Neighborhood Tabulation Areas (NTAs) & PLUTO via NYC Open Data.
+
+#### Image & Media Credits
+* **Opening Astoria Photo:** Kevin Karakalpakidis via [Food Atlas of New York — Astoria, Queens (Macaulay OpenLab, CUNY)](https://openlab.macaulay.cuny.edu/nyfoodatlas/locations/astoria-queens/)
+* **Stamatis Restaurant:** [Tripadvisor — Stamatis (Astoria, NY)](https://www.tripadvisor.com/Restaurant_Review-g29837-d484370-Reviews-Stamatis-Astoria_Queens_New_York.html)
+* **Omonia Cafe:** [Industry Magazine — "Ode to a Grecian Café" (August 26, 2015)](https://industrym.com/ode-to-a-grecian-cafe/)
+* **The Greek Village in Tarpon Springs, Florida:** [Visit St. Pete-Clearwater (Facebook)](https://www.facebook.com/VisitStPeteClearwater/posts/with-its-narrow-streets-whitewashed-buildings-rich-greek-culture-and-sponge-dock/1028417972664181/)
+* **Euro 2004 Astoria Celebration Video:** Anthony Zachariadis, ["Greek Euro 2004 Astoria Celebration"](https://www.youtube.com/watch?v=UGVyLnYwyME) (YouTube, February 20, 2007)
+
+---
+
+::: {.callout-note collapse="true"}
+## AI Usage Statement
+
+In accordance with STA 9750 course policies, generative AI (Google Gemini) was used as an interactive coding and debugging collaborator for this mini-project. The writing, analytic interpretation, and sources used were done and found by the student. 
+:::

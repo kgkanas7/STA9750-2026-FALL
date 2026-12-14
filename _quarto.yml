@@ -21,6 +21,10 @@ website:
             href: mp02.qmd
           - text: "Mini-Project #03: New Colossus"
             href: mp03.qmd
+      - text: "Final Project"
+        menu:
+          - text: "Final Report Individual Summary"
+            href: individual_report.qmd
 
 format:
   html:

@@ -1,0 +1,153 @@
+/* =====================================================================
+  SQ5 Individual Report — Editorial Sports Analytics Stylesheet
+===================================================================== */
+  
+  :root {
+    --sq5-navy: #0f172a;
+      --sq5-slate: #334155;
+      --sq5-muted: #64748b;
+      --sq5-border: #e2e8f0;
+      --sq5-bg-soft: #f8fafc;
+      --sq5-winning: #1b9e77;
+      --sq5-drawing: #6366f1;
+      --sq5-losing: #d95f02;
+  }
+
+body {
+  color: #1e293b;
+    line-height: 1.72;
+  font-size: 1.02rem;
+}
+
+/* Title Banner */
+  .quarto-title-block .quarto-title-banner {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #134e4a 100%);
+                                padding-top: 2.6rem;
+                                padding-bottom: 2.2rem;
+                                margin-bottom: 1.8rem;
+  }
+
+.quarto-title-banner .title {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.quarto-title-banner .subtitle {
+  color: #cbd5e1;
+    font-weight: 400;
+  font-size: 1.12rem;
+}
+
+/* Section Headers */
+  h2 {
+    color: var(--sq5-navy);
+    font-weight: 700;
+    border-bottom: 2px solid var(--sq5-border);
+    padding-bottom: 0.35rem;
+    margin-top: 2.4rem;
+    margin-bottom: 1rem;
+  }
+
+h3 {
+  color: var(--sq5-slate);
+  font-weight: 700;
+  margin-top: 1.6rem;
+}
+
+/* Executive KPI Stat Strip */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 0.9rem;
+    margin: 1.4rem 0 1.8rem 0;
+  }
+
+.kpi-card {
+  background: var(--sq5-bg-soft);
+  border: 1px solid var(--sq5-border);
+  border-top: 4px solid var(--sq5-navy);
+  border-radius: 10px;
+  padding: 0.95rem 1.05rem;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+.kpi-card.accent-win  { border-top-color: var(--sq5-winning); }
+.kpi-card.accent-draw { border-top-color: var(--sq5-drawing); }
+.kpi-card.accent-lose { border-top-color: var(--sq5-losing); }
+
+.kpi-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--sq5-muted);
+  margin-bottom: 0.25rem;
+}
+
+.kpi-value {
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--sq5-navy);
+  line-height: 1.15;
+}
+
+.kpi-sub {
+  font-size: 0.80rem;
+  color: var(--sq5-slate);
+  margin-top: 0.25rem;
+}
+
+/* Callouts & Tabsets */
+  .callout {
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+  }
+
+.panel-tabset .nav-tabs {
+  border-bottom: 2px solid var(--sq5-border);
+}
+
+.panel-tabset .nav-link.active {
+  font-weight: 700;
+  color: var(--sq5-navy);
+  border-bottom: 3px solid var(--sq5-winning);
+}
+
+/* Figure Captions & Code Folds */
+  figcaption {
+    color: var(--sq5-muted);
+    font-size: 0.9rem;
+    margin-top: 0.45rem;
+  }
+
+details.code-fold summary {
+  font-size: 0.85rem;
+  color: var(--sq5-muted);
+  font-weight: 600;
+}
+
+/* Print-to-PDF Rules for Brightspace Submission */
+  @media print {
+    .quarto-title-block .quarto-title-banner {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .kpi-card, .callout, figure, .gt_table {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    #TOC, .quarto-code-tools-menu {
+    display: none !important;
+  }
+}
+
+/* Prevent Plotly charts inside tabsets from overlapping figure captions */
+.plotly.html-widget {
+  margin-bottom: 1.8rem !important;
+}
+
+figure figcaption {
+  margin-top: 1rem;
+  position: relative;
+  z-index: 2;
+}

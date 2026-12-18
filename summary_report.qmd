@@ -1,0 +1,292 @@
+---
+title: "xG Philosophy in the Premier League: The Science of Football"
+subtitle: "How do distinct tactical philosophies in the Premier League dictate the quantity and quality of expected goals (xG)?"
+author:
+  - "Konstantinos Gkanas"
+  - "Dhruv Rajpal"
+  - "Juan Antonio Gatica Portillo"
+  - "Alex Mathirapalil Jacob"
+  - "Calvin Ravito Putra"
+  - "Fayzullo Inatilloev"
+date: "December 17, 2026"
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-location: left
+    toc-depth: 3
+    toc-title: "On This Page"
+    smooth-scroll: true
+    link-external-newwindow: true
+    title-block-banner: "#38003c"
+    title-block-banner-color: "#ffffff"
+    fig-align: center
+    fig-cap-location: bottom
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+<style>
+/* Clean editorial typography & spacing */
+body {
+  font-size: 1.03rem;
+  line-height: 1.72;
+  color: #22252a;
+}
+
+h2 {
+  color: #38003c;
+  border-bottom: 2px solid #e9ecef;
+  padding-bottom: 0.35rem;
+  margin-top: 2.4rem;
+  font-weight: 700;
+}
+
+h3 {
+  color: #2c2f36;
+  margin-top: 1.6rem;
+  font-weight: 600;
+}
+
+/* KPI summary cards */
+.kpi-card {
+  background: #f8f6fa;
+  border-top: 4px solid #38003c;
+  border-radius: 8px;
+  padding: 1rem 1.1rem;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  height: 100%;
+}
+
+.kpi-number {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #38003c;
+  line-height: 1.2;
+}
+
+.kpi-label {
+  font-size: 0.85rem;
+  color: #555;
+  margin-top: 0.35rem;
+}
+
+/* Subtle polish for embedded figures */
+.quarto-figure img {
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  margin-top: 0.5rem;
+}
+
+/* Pill-style links to individual reports */
+.report-link {
+  display: inline-block;
+  margin-top: 0.25rem;
+  margin-bottom: 0.5rem;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #38003c !important;
+  background-color: #f3eaf5;
+  border: 1px solid #d9c2df;
+  border-radius: 999px;
+  text-decoration: none !important;
+}
+
+.report-link:hover {
+  background-color: #38003c;
+  color: #ffffff !important;
+}
+</style>
+
+
+![](premier_league_logo.webp){fig-align="center" width="240px" fig-alt="Premier League Logo"}
+
+
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-6}
+<div class="kpi-card">
+  <div class="kpi-number">1,520</div>
+  <div class="kpi-label">Premier League Matches Analyzed</div>
+</div>
+:::
+::: {.g-col-12 .g-col-md-6}
+<div class="kpi-card">
+  <div class="kpi-number">4 Seasons</div>
+  <div class="kpi-label">Seasons & Team-Level Records</div>
+</div>
+:::
+:::
+
+
+
+## 1. Introduction & Motivation
+
+“Years have gone by and I’ve finally learned to accept myself for who I am: a beggar for good soccer. I go about the world, hand outstretched, and in the stadiums I plead: “A pretty move, for the love of God.” And when good soccer happens, I give thanks for the miracle and I don’t give a damn which team or country performs it.”
+-Eduardo Galeano, *Soccer in Sun and Shadow*^1^
+
+Across the five top-flight professional leagues around the world, the Premier League is ranked by media and analytics websites as the most competitive and exciting.^2,3^ Composed of twenty teams, a champion gets crowned at the end of thirty-eight matches via points total (three points per win, one per draw, none per loss), and three teams at the bottom of the rankings get relegated. According to soccer finances website Transfermarkt, its total market cap is 14.6 billion euro, over twice as much as Spain’s La Liga.^4^
+
+The race to remain competitive is imperative for teams to remain competitive. Sabermetrics have been a recent addition to the game which has helped teams understand the factors that drive winning. Out of all the stats, the ability to score goals is by far the most important factor where teams seek to gain an edge. Because in soccer, the ball is mostly in open play throughout ninety minutes, factors that drive goal creation create valuable data in real-time.  In this analysis, we will tackle how different aspects of the game such as possession, chance creation, and finishing affect the likelihood of goals, known in sabermetrics as expected goals (xG). 
+
+
+## 2. Prior Literature & Context
+
+Existing models have been able to make xG philosophy more known across the world, and more people are trying to further understand the concept. Prior to learning more about the concept, people were confused and believed that xG was simply a made-up statistic that potentially skews numbers up and down for teams, perhaps showing bias towards some. Our project aimed to avoid bias and show raw numbers without including outliers. There's some great literature out there that further discusses the topic and how teams began to take it more seriously, to a point where they started hiring data analysts to help them with player scouting and team performance. We managed to find two articles for our report: one is from *Wharton Sports Analytics*, which takes a look at what leads to xG rates (similar to our report), and the second is an article from *The Athletic*, which talks about how xG has become too big and popular to a point where it's being used for betting.
+ 
+
+## 3. Data Sources & Scope
+
+The data we selected for our project comes from Understat (shot logs), Fbref, and Opta (scorelines and match results) and were accessed the `worldfootballR_data` repository. The data sets covers a total of four consecutive Premier League season (2020/21-2023/24), a total of 1,520 matches, and 80 team-individual seasons. We decided to take a look at four consecutive seasons to see how team rates changed along the years, and most importantly how their rates changed. The bigger the sample observed the more accurate the data presented. Some of our data limitations were how different data sources keep track of their data, which made us use joins to merge them together. We wanted to make sure that our data provided the best possible player shot logs to be able to measure xG under defensive pressure. 
+
+## 4. Findings Across Our Six Specific Questions
+
+### SQ1: Possession
+
+Specific Question 1 deals with the relationship between ball possession and quality of shots on goal, excluding penalty shots. I utilized a dataset containing match data from the 2020-21 to the 2023-24 seasons of the Premier League in England (1,520 total matches). I found that ball possession during a match yielded a Pearson coefficient of correlation of 0.415 (p<0.05), meaning moderate correlation between the variables. I proceeded to conduct a linear model with possession as a predictor and non-penalty xG shot quality as outcome. The linear model found a coefficient of 0.07 (p<0.05) increase in shot quality per unit increase in possession (0-100). Average shot quality for the dataset overall was 0.110. Average possession was 50%.
+
+<a class="report-link" href="https://jgattaca29.github.io/STA9750-2026-FALL/individual_report.html">Read Full SQ1 Technical Report &rarr;</a>
+
+<!-- SQ1 -->
+![Higher possession moderately lifts non-penalty shot quality across Premier League seasons (2020/21–2023/24), though low-possession clubs like Brentford and Newcastle frequently outperform the trend.](sq1.png){width=90%}
+
+
+### SQ2: Finishing
+
+Specific Question 2 asks whether finishing (how well a team turns its chances into better shots than expected) is a stable team skill or mostly luck. Using four Premier League seasons (2020/21 to 2023/24, about 13,000 shots on target), I compared the quality of each team's shots on target with the quality of the chances they came from. Teams did differ within a season: Fulham 2022/23 finished about 7.6 goals above average, while Bournemouth 2023/24 was about 7 goals below. But a team's finishing in one season told us almost nothing about the next season (correlation 0.07, which could easily be chance). In practice, hot or cold finishing tends to fade, so it is not a reliable driver of results. Limitation: with only 51 season-to-season pairs, a small real skill could still be hiding.
+
+**Takeaway:** Teams that finished well one season were no more likely to finish well the next, so finishing looks like luck rather than a lasting skill.
+
+<a class="report-link" href="https://crp700.github.io/STA9750-2026-FALL/individual_report.html">Read Full SQ2 Technical Report &rarr;</a>
+
+<!-- SQ2 -->
+![Team finishing overperformance shows almost no year-to-year consistency across 51 back-to-back Premier League team-seasons (r = 0.07), indicating that hot or cold finishing largely regresses.](sq2.png){width=90%}
+
+
+### SQ3: Creation Sources
+
+Evaluating the four primary open-play build-up shares (**crosses, through balls, high turnovers, and cutbacks**) across the 2023/24 Premier League season reveals distinct volume-versus-efficiency profiles. Combined direct build-up share ranges from **21.5% (Arsenal)** to **31.0% (Everton)** of open-play shots.
+
+| Direct Build-Up Profile | Notable 2023/24 Clubs & Combined Share |
+| :--- | :--- |
+| **Highest Direct Share ($\ge 28\%$)** | Everton (31.0%), Brentford (30.4%), Fulham (28.4%), Newcastle Utd (28.2%), Crystal Palace (28.0%) |
+| **Mid-Range Share ($24\% - 27.9\%$)** | Tottenham (27.7%), Aston Villa (27.7%), Brighton (27.4%), Luton Town (26.9%), Liverpool (26.1%), Chelsea (25.4%), Manchester City (25.2%), West Ham (25.2%), Wolves (25.1%), Sheffield Utd (24.0%) |
+| **Lowest Direct Share ($< 24\%$)** | Nott’ham Forest (23.3%), Bournemouth (23.1%), Burnley (21.8%), Manchester Utd (21.8%), Arsenal (21.5%) |
+
+**Takeaway:** Tactical philosophies don't guarantee higher shot volume and chance quality.
+
+<a class="report-link" href="https://dhruvrajpal2608.github.io/STA9750-2026-FALL/individual_report.html">Read Full SQ3 Technical Report &rarr;</a>
+
+<!-- SQ3 -->
+![Combined direct open-play build-up shares in 2023/24 range from 21.5% for Arsenal to 31.0% for Everton, highlighting distinct tactical pathways to generating shots.](sq3.png){width=90%}
+
+
+### SQ4: Pressing and Shots Allowed
+
+Specific Question 4 asks whether pressing high is related to how many shots opponents take and how dangerous these shots are. I used PPDA (opponent passes per defensive action) to measure the level of pressing across 80 Premier League team-seasons from 2020/21 to 2023/24. A lower PPDA means the team presses more aggressively. High-press teams allowed 10.8 shots per match, which is 3.4 fewer than the 14.2 allowed by low-block teams. Shot quality (non-penalty xG per shot) was almost the same for both (0.113 and 0.112). High-press teams also have more of the ball (57% vs. 43% possession). Once we take possession into account, the pressing effect disappears, and it becomes hard to say if pressing itself causes fewer shots.
+
+**Takeaway:** Pressing high is linked to fewer shots from opponents, but it does not really change the quality of shots they take.
+
+<a class="report-link" href="https://inafzl.github.io/STA9750-2026-FALL/individual_report.html">Read Full SQ4 Technical Report &rarr;</a>
+
+<!-- SQ4 -->
+![High-pressing teams allow fewer opponent shots per match than low-block sides, while average shot quality conceded remains nearly identical across pressing styles.](sq4.png){width=90%}
+
+
+### SQ5: How Live Scorelines Affect Shot Volume and Chance Quality
+
+Do more shots equal better chances? I compared 80 individual team-seasons across 4 consecutive Premier League seasons and a total of 1,520 matches to answer that question. Losing teams take on average 13.62 shots per 90 minutes, 1.05 more than drawing teams, and 2.25 more than winning teams. However, at the end of the match, the non-penalty xG averages are 1.50 for winning teams, 1.33 for drawing teams, and 1.31 for losing teams. The losing teams’ non-penalty xG per shot is 0.095, whereas winning teams have a rate of 0.131 and drawing teams sit at 0.104. Despite having a higher output of shots per 90, losing teams struggle to find big opportunities to win or at least draw a match. Shots that are less threatening are typically from outside the box or wide areas, and are often produced as a sign of desperation.
+
+**Takeaway:** Losing teams tend to find more shots across the match, but the chance quality is significantly lower and less threatening.
+
+<a class="report-link" href="https://kgkanas7.github.io/STA9750-2026-FALL/individual_report.html">Read Full SQ5 Technical Report &rarr;</a>
+
+<!-- SQ5 -->
+![Trailing teams generate more shots per 90 minutes (13.62) than winning teams (11.37), but lower chance quality (0.095 vs. 0.131 npxG per shot) leaves winning teams with higher total npxG per 90.](sq5.png){width=90%}
+
+
+### SQ6: Chance Creation Around Substitutions
+
+Substitutions give managers a chance to change a match, but are they followed by better scoring opportunities? I compared each team’s expected goals in the 15 minutes before and after substitutions across three Premier League seasons, from 2021/22 to 2023/24. The main sample showed small average increases afterward: approximately 0.005, 0.021, and 0.021 expected goals across the three seasons. However, excluding other nearby substitutions by the same team changed the picture. The first season showed a small decrease, the second a larger increase, and the third remained similar. Overall, the findings suggest small changes that depend on the sample. A limitation is that scoreline, fatigue, and other match conditions could explain these changes, so the comparison cannot establish that substitutions caused them.
+
+**Takeaway:** Average changes were small and varied by season and sample.
+
+<a class="report-link" href="https://alexjacob0888.github.io/STA9750-2026-FALL/individual_report.html">Read Full SQ6 Technical Report &rarr;</a>
+
+<!-- SQ6 -->
+![Average 15-minute xG changes following substitutions are small (+0.005 to +0.021 in the full sample) and shift noticeably when overlapping same-team substitutions are excluded.](sq6.png){width=90%}
+
+
+## 5. Integrating the Findings: Answering Our Overarching Question
+
+The four consecutive Premier League seasons with a total of 1,520 observed in the report helped answer the overarching question of our project. There’s no specific tactical philosophy (e.g. possession-based vs direct counterattack vs low-block) that affects the quantity of shots and how threatening they are. What teams do in the long-term is that they maintain a steady shot output throughout the season for more consistent xG rates. 
+
+SQ2 analyzes this trade-off. Fulham in the 2022/23 season managed to overperform their xG rate by `7.6` whereas a team like Bournemouth  underperformed their seasonal xG rate by `7.0` goals. This goes to show that eventually the hot scoring streak will fade, so it’s better for a team to prioritize consistent shot volume and most importantly high npxG per shot to ensure more consistent long-term performance.
+
+In terms of possession and high-pressing, **SQ1** and **SQ4** shows that they go hand in hand. That teams that allow less passes per defensive action (high-press indicator) concede `3.4` less shots than teams that like to sit behind the ball (more defense-oriented). However, the quality of the shots they concede is about the same (0.113 and 0.112 respectively). Teams like Manchester City that are possession-based see an upward shot quality rate (*r* = 0.415 around the 0.110 league mean). **SQ3** shows how different philosophies generate chances regardless of whether they are possession-based, dire counterattack, or low-block. This shows that there’s no single philosophy which ensures a team that it will be more threatening than the others. 
+
+**SQ5** and **SQ6** take a look at the live-state and in-game substitutions. **SQ5** shows us that despite having more chances across 90 minutes (`13.62`), losing teams have the lowest npxG per shot with `0.095`, proving that higher shot volume doesn’t mean better chances. Losing teams spend more time trailing and chasing the score which forces them to take desperate shots under more defensive pressure to attempt a comeback. **SQ6** Substitution findings show that there’s a small upward xG shift following single 15-minute intervals (+0.005 to +0.021), but that shift is heavily influenced by player fatigue as well as games coming to an end, forcing teams to adjust their game plan.
+
+
+| Specific Question | Key Quantitative Finding | How It Shapes the Overarching Answer |
+| :--- | :--- | :--- |
+| **SQ1: Possession** | Average shot quality for the dataset overall was 0.110. Average possession was 50% | Having slightly higher ball possession rates increases the threat of a chance by a small rate across teams. |
+| **SQ2: Finishing** | Finishing correlation of `0.07` across the 4 observed seasons | Mostly has to do with luck, higher xG is better in the long-term than xG over performance. |
+| **SQ3: Creation Sources** | open-play shares go from `21.5%` (Arsenal) to `31.0%` (Everton) and `30.4%` (Brentford) | The findings show that both possession-based as well as more direct counterattacking philosophies both produce chances. |
+| **SQ4: High Pressing** | `3.4` fewer shots conceded (`10.8` vs. `14.2`) | Teams that press more concede less chances, but the quality of the shots are identical to teams that concede more shots. |
+| **SQ5: Game-State** | Losing teams take more shots (`13.62`), but their npxG/shot is at `0.095`  | More shots doesn't mean bigger threat, high shot volume doesn't correlate with chance quality. |
+| **SQ6: Substitutions** | Small upward xG rates over 15-minute intervals across substitutions (`+0.005` to `+0.021`) | Substitution xG rates are influenced by fatigue and don't show drastic changes. |
+
+
+
+## 6. Limitations & Next Steps
+
+Future advancements like sequence models, hierarchical player/team effects, and defensive suppression metrics would enhance analytics and findings in the football world.
+
+* Sequence Models: Incorporating models that account for the progression of play over time.
+
+* Hierarchical Modeling: Takes a look at team effects and nested players throughout seasons.
+
+* Defensive Suppression Metrics: Metrics that measure how defenses limit chance output.
+
+## References
+
+**Prior Literature & Articles**
+
+* Pipping, J., Feng, T., & Sabin, P. (2025). *Beyond Expected Goals: A Possession-Aware View of Chance Creation in Soccer*. Wharton Sports Analytics and Business Initiative. [Link](https://wsb.wharton.upenn.edu/beyond-expected-goals/)
+* (2025). *Expected goals: How data metrics can enhance your betting experience*. The Athletic (The New York Times). [Link](https://www.nytimes.com/athletic/6244124/2025/03/31/expected-goals-explainer-betting-guide-tips/)
+
+
+## References
+
+**Prior Literature & Articles**
+
+1. Galeano, E., & Fried, M. (2018). *Soccer in Sun and Shadow* (*Football in Sun and Shadow*). Penguin Books.
+2. Global Football Rankings. (2025). *Global Football Rankings*. [Link](https://globalfootballrankings.com/rankings/leagues/men)
+3. Lane, B. (2025, April 5). *The Best Soccer Leagues in the World: A Definitive Ranking*. Sports Illustrated. [Link](https://www.si.com/soccer/the-best-soccer-leagues-in-the-world-a-definitive-ranking)
+4. Transfermarkt. (2026). *Premier League — Market Value*. [Link](https://www.transfermarkt.us/premier-league/einkaufswert/wettbewerb/GB1)
+5. Pipping, J., Feng, T., & Sabin, P. (2025). *Beyond Expected Goals: A Possession-Aware View of Chance Creation in Soccer*. Wharton Sports Analytics and Business Initiative. [Link](https://wsb.wharton.upenn.edu/beyond-expected-goals/)
+6. The Athletic. (2025, March 31). *Expected Goals: How Data Metrics Can Enhance Your Betting Experience*. The New York Times. [Link](https://www.nytimes.com/athletic/6244124/2025/03/31/expected-goals-explainer-betting-guide-tips/)
+7. Wikipedia contributors. (2026). *Premier League*. Wikipedia, The Free Encyclopedia. [Link](https://en.wikipedia.org/wiki/Premier_League)
+
+**Data Sources**
+
+| Data Source | What It Provides | Notes & Limitations |
+| :--- | :--- | :--- |
+| **FBref (Opta) Archive** *(via `worldfootballR_data`)* | Shot-level data with post-shot xG (PSxG) and team-season summary statistics. | Removed Opta data in Jan 2026; archive stops mid-2024/25. 237 duplicated shots removed. |
+| **Understat Shot Data** *(via `worldfootballR_data`)* | Shot location, match minute, xG, and build-up action before the shot. | Penalties and own goals excluded where noted in defensive analyses. |
+| **Understat Team/Player Files** *(`vaastav` repository)* | Pressing intensity (PPDA: Passes Per Defensive Action) and substitution timings. | Merged across all 20 EPL clubs per season after resolving team-name mismatches. |
+
+**Individual Team Technical Reports**
+
+* **SQ1 (Juan Gatica):** [Individual Technical Report](https://jgattaca29.github.io/STA9750-2026-FALL/individual_report.html)
+* **SQ2 (Calvin Putra):** [Individual Technical Report](https://crp700.github.io/STA9750-2026-FALL/individual_report.html)
+* **SQ3 (Dhruv Rajpal):** [Individual Technical Report](https://dhruvrajpal2608.github.io/STA9750-2026-FALL/individual_report.html)
+* **SQ4 (Fayzullo Inatilloev):** [Individual Technical Report](https://inafzl.github.io/STA9750-2026-FALL/individual_report.html)
+* **SQ5 (Konstantinos Gkanas):** [Individual Technical Report](https://kgkanas7.github.io/STA9750-2026-FALL/individual_report.html)
+* **SQ6 (Alex Jacob):** [Individual Technical Report](https://alexjacob0888.github.io/STA9750-2026-FALL/individual_report.html)
+

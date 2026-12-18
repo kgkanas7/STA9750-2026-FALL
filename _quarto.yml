@@ -23,6 +23,8 @@ website:
             href: mp03.qmd
       - text: "Final Project"
         menu:
+          - text: "Final Group Summary Report"
+            href: summary_report.qmd
           - text: "Final Report Individual Summary"
             href: individual_report.qmd
 
